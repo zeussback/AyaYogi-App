@@ -1,0 +1,15 @@
+{
+  "name": "AyaYogi Beach — Çeşme",
+  "short_name": "AyaYogi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f3eb",
+  "theme_color": "#0e5a6b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
