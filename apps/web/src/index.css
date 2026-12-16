@@ -1,35 +1,140 @@
 @import "tailwindcss";
 
+@theme {
+  --color-aegean-deep: #0e5a6b;
+  --color-aegean-abyss: #09414e;
+  --color-aegean-mist: #edf6f8;
+  --color-aegean-border: #9fcad3;
+
+  --color-cesme-terracotta: #c75b39;
+  --color-terracotta-baked: #ad4c2d;
+  --color-terracotta-blush: #fdf1ed;
+  --color-terracotta-ink: #8c2f16;
+  --color-terracotta-border: #ebc5ba;
+
+  --color-sunlit-sand: #f7f3eb;
+  --color-limewash-white: #ffffff;
+  --color-stone-linen: #efe9dc;
+  --color-sandstone-border: #e2dacb;
+  --color-maritime-ink: #16242b;
+  --color-coastal-slate: #52636b;
+
+  --color-olive-bay-bg: #e7f6ee;
+  --color-olive-bay-fg: #12613a;
+  --color-olive-bay-deep: #0d4a2c;
+  --color-olive-bay-border: #b9dfc9;
+
+  --color-warm-clay-bg: #f3ece8;
+  --color-warm-clay-fg: #7a4635;
+  --color-warm-clay-border: #d6b9ae;
+
+  --color-sun-ochre-bg: #fcf6e5;
+  --color-sun-ochre-fg: #7a5409;
+  --color-sun-ochre-border: #ecd7a4;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --spacing-touch-min: 44px;
+  --spacing-thumb-cta: 52px;
+
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-inner: 8px;
+}
+
 :root {
-  --bg-sand: #f7f3eb;
-  --bg-surface: #ffffff;
-  --bg-surface-muted: #efe9dc;
-  --text-ink: #16242b;
-  --text-muted: #52636b;
-  --accent-aegean: #0e5a6b;
-  --accent-aegean-dark: #09414e;
-  --accent-terracotta: #c75b39;
-  --status-available-bg: #e7f6ee;
-  --status-available-fg: #12613a;
-  --status-occupied-bg: #f3ece8;
-  --status-occupied-fg: #7a4635;
-  --border-subtle: #e2dacb;
+  /* Canonical DESIGN.md tokens */
+  --color-aegean-deep: #0e5a6b;
+  --color-aegean-abyss: #09414e;
+  --color-aegean-mist: #edf6f8;
+  --color-aegean-border: #9fcad3;
+
+  --color-cesme-terracotta: #c75b39;
+  --color-terracotta-baked: #ad4c2d;
+  --color-terracotta-blush: #fdf1ed;
+  --color-terracotta-ink: #8c2f16;
+  --color-terracotta-border: #ebc5ba;
+
+  --color-sunlit-sand: #f7f3eb;
+  --color-limewash-white: #ffffff;
+  --color-stone-linen: #efe9dc;
+  --color-sandstone-border: #e2dacb;
+  --color-maritime-ink: #16242b;
+  --color-coastal-slate: #52636b;
+
+  --color-olive-bay-bg: #e7f6ee;
+  --color-olive-bay-fg: #12613a;
+  --color-olive-bay-deep: #0d4a2c;
+  --color-olive-bay-border: #b9dfc9;
+
+  --color-warm-clay-bg: #f3ece8;
+  --color-warm-clay-fg: #7a4635;
+  --color-warm-clay-border: #d6b9ae;
+
+  --color-sun-ochre-bg: #fcf6e5;
+  --color-sun-ochre-fg: #7a5409;
+  --color-sun-ochre-border: #ecd7a4;
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-2xl: 24px;
+  --touch-min: 44px;
+  --thumb-cta: 52px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  --shadow-sheet:
+    0 10px 15px -3px rgba(22, 36, 43, 0.12),
+    0 4px 6px -4px rgba(22, 36, 43, 0.08);
+  --scrim-modal: rgba(0, 0, 0, 0.45);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-tap: 150ms;
+  --duration-sheet: 220ms;
+
+  /* Legacy aliases for untouched surfaces */
+  --bg-sand: var(--color-sunlit-sand);
+  --bg-surface: var(--color-limewash-white);
+  --bg-surface-muted: var(--color-stone-linen);
+  --text-ink: var(--color-maritime-ink);
+  --text-muted: var(--color-coastal-slate);
+  --accent-aegean: var(--color-aegean-deep);
+  --accent-aegean-dark: var(--color-aegean-abyss);
+  --accent-terracotta: var(--color-cesme-terracotta);
+  --status-available-bg: var(--color-olive-bay-bg);
+  --status-available-fg: var(--color-olive-bay-fg);
+  --status-occupied-bg: var(--color-warm-clay-bg);
+  --status-occupied-fg: var(--color-warm-clay-fg);
+  --border-subtle: var(--color-sandstone-border);
 }
 
 @layer base {
   html,
   body {
-    background-color: var(--bg-sand);
-    color: var(--text-ink);
-    font-family:
-      'Inter',
-      -apple-system,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      Roboto,
-      sans-serif;
+    background-color: var(--color-sunlit-sand);
+    color: var(--color-maritime-ink);
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: rgba(14, 90, 107, 0.12);
+    caret-color: var(--color-aegean-deep);
     text-rendering: optimizeLegibility;
+    text-underline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-aegean-mist);
+    color: var(--color-maritime-ink);
   }
 
   button:not(:disabled),
@@ -38,13 +143,57 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-aegean);
+    outline: 2px solid var(--color-aegean-deep);
     outline-offset: 2px;
   }
 }
 
+.font-display {
+  font-family: var(--font-display);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sheet-enter {
+  animation: sheet-up var(--duration-sheet) var(--ease-standard) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-enter {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media print {

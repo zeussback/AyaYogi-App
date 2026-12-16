@@ -47,11 +47,14 @@ export function JoinTableModal({
             }
           }}
         >
-          <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sand)] p-3.5 text-sm text-[var(--text-muted)]">
-            <KeyRound className="mt-0.5 h-5 w-5 shrink-0 text-[var(--accent-aegean)]" />
+          <div className="flex items-start gap-3 rounded-[12px] border border-[var(--color-sandstone-border)] bg-[var(--color-sunlit-sand)] p-3.5 text-sm leading-relaxed text-[var(--color-coastal-slate)]">
+            <KeyRound
+              className="mt-0.5 h-5 w-5 shrink-0 text-[var(--color-aegean-deep)]"
+              aria-hidden="true"
+            />
             <p>
               Bu masada oturan arkadaşınızın ekranında yazan{' '}
-              <strong className="text-[var(--text-ink)]">
+              <strong className="text-[var(--color-maritime-ink)]">
                 4 haneli masa kodunu
               </strong>{' '}
               girerek aynı masadan sipariş verebilirsiniz.
@@ -61,7 +64,7 @@ export function JoinTableModal({
           <div>
             <label
               htmlFor="join-code-input"
-              className="block text-sm font-semibold text-[var(--text-ink)]"
+              className="block text-sm font-semibold text-[var(--color-maritime-ink)]"
             >
               4 Haneli Masa Kodu
             </label>
@@ -69,39 +72,40 @@ export function JoinTableModal({
               id="join-code-input"
               type="text"
               inputMode="numeric"
+              pattern="[0-9]*"
               autoComplete="one-time-code"
               maxLength={4}
-              placeholder="Örn: 4829"
+              placeholder="4829"
               value={joinCode}
               onChange={(e) =>
                 setJoinCode(e.target.value.replace(/\D/g, '').slice(0, 4))
               }
-              className="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-center text-2xl font-bold tracking-[0.4em] text-[var(--text-ink)] tabular-nums focus:border-[var(--accent-aegean)] focus:outline-none"
+              className="mt-2 min-h-[56px] w-full rounded-[12px] border border-[var(--color-sandstone-border)] bg-[var(--color-limewash-white)] px-4 py-3 text-center text-[28px] font-bold tracking-[0.45em] text-[var(--color-maritime-ink)] tabular-nums transition-colors placeholder:text-[#9aa8af] focus:border-[var(--color-aegean-deep)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-aegean-deep)]/25"
             />
           </div>
 
           {errorMessage ? (
             <p
               role="alert"
-              className="rounded-lg border border-[#ebc5ba] bg-[#fdf1ed] px-3 py-2 text-sm font-medium text-[#8c2f16]"
+              className="rounded-[12px] border border-[var(--color-terracotta-border)] bg-[var(--color-terracotta-blush)] px-3.5 py-2.5 text-sm font-medium text-[var(--color-terracotta-ink)]"
             >
               {errorMessage}
             </p>
           ) : null}
 
-          <div className="flex gap-2.5">
+          <div className="flex gap-2.5 pt-1">
             <button
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="flex-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-sm font-semibold text-[var(--text-ink)] hover:bg-[var(--bg-sand)] disabled:opacity-50"
+              className="min-h-[52px] flex-1 rounded-[12px] border border-[var(--color-sandstone-border)] bg-[var(--color-limewash-white)] px-4 text-[15px] font-semibold text-[var(--color-maritime-ink)] transition-[background-color,transform] duration-150 hover:bg-[var(--color-sunlit-sand)] active:scale-[0.99] disabled:opacity-50"
             >
               Kapat
             </button>
             <button
               type="submit"
               disabled={!isValid || submitting}
-              className="flex-[1.4] rounded-xl bg-[var(--accent-aegean)] px-4 py-3 text-sm font-semibold text-white hover:bg-[var(--accent-aegean-dark)] disabled:opacity-50"
+              className="min-h-[52px] flex-[1.5] rounded-[12px] bg-[var(--color-aegean-deep)] px-4 text-[15px] font-semibold text-[var(--color-limewash-white)] transition-[background-color,transform] duration-150 hover:bg-[var(--color-aegean-abyss)] active:scale-[0.99] disabled:opacity-50"
             >
               {submitting ? 'Doğrulanıyor...' : 'Masaya Katıl'}
             </button>

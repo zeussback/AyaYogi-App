@@ -1,8 +1,8 @@
 import {
   ArrowRight,
+  KeyRound,
   RefreshCw,
   ShieldCheck,
-  Umbrella,
   Users,
 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -35,6 +35,32 @@ import { TableStatusBadge } from '../components/StatusBadge';
 import { ToastBanner, type ToastMessage } from '../components/ToastBanner';
 
 type ZoneFilter = 'all' | TableZone;
+
+function AyaYogiEmblem() {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+      className="h-9 w-9 shrink-0 rounded-[10px]"
+    >
+      <rect width="64" height="64" rx="14" fill="#0e5a6b" />
+      <circle cx="32" cy="24" r="9" fill="#f7f3eb" />
+      <path
+        d="M12 41c5-4 10-4 15 0s10 4 15 0 10-4 10 0"
+        stroke="#f7f3eb"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M16 50c4-3 8-3 12 0s8 3 12 0 8-3 8 0"
+        stroke="#c75b39"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
 
 export function TableSelectionPage() {
   const navigate = useNavigate();
@@ -166,92 +192,75 @@ export function TableSelectionPage() {
     zoneFilter === 'all' ? tables : tables.filter((t) => t.zone === zoneFilter);
 
   return (
-    <div className="min-h-screen bg-[var(--bg-sand)]">
-      <header className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-aegean)] text-white">
-              <Umbrella className="h-5 w-5" />
-            </div>
-            <div>
-              <h1 className="text-base font-bold leading-tight text-[var(--text-ink)]">
+    <div
+      className={`min-h-screen overflow-x-hidden bg-[var(--color-sunlit-sand)] ${
+        activeSession ? 'pb-28' : 'pb-10'
+      }`}
+    >
+      <header className="sticky top-0 z-20 border-b border-[var(--color-sandstone-border)] bg-[var(--color-limewash-white)]/95 backdrop-blur">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-2 px-4 py-2.5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <AyaYogiEmblem />
+            <div className="min-w-0">
+              <h1 className="font-display truncate text-[19px] font-semibold leading-none tracking-[-0.02em] text-[var(--color-maritime-ink)]">
                 AyaYogi Beach
               </h1>
-              <p className="text-xs text-[var(--text-muted)]">
-                Çeşme · Masa Seçimi & Sipariş
+              <p className="mt-1 truncate text-[11px] font-medium text-[var(--color-coastal-slate)]">
+                Çeşme
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <ConnectionPill state={wsState} />
             <Link
               to="/admin"
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-sand)] px-3 py-1 text-xs font-semibold text-[var(--text-ink)] hover:bg-[var(--bg-surface-muted)]"
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-sandstone-border)] bg-[var(--color-sunlit-sand)] px-3 text-xs font-semibold text-[var(--color-maritime-ink)] transition-colors hover:bg-[var(--color-stone-linen)]"
             >
-              <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent-aegean)]" />
-              Personel
+              <ShieldCheck
+                className="h-3.5 w-3.5 text-[var(--color-aegean-deep)]"
+                aria-hidden="true"
+              />
+              <span>Personel</span>
             </Link>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 py-5">
+      <main className="mx-auto max-w-4xl px-4 pt-6">
         <ToastBanner toast={toast} onDismiss={() => setToast(null)} />
 
-        {activeSession ? (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#9fcad3] bg-[#edf6f8] p-4">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-[var(--accent-aegean)]">
-                Aktif Masa Oturumunuz Var
-              </p>
-              <p className="mt-0.5 text-sm font-bold text-[var(--text-ink)]">
-                {activeSession.table.name} · Kod:{' '}
-                <span className="tabular-nums">{activeSession.joinCode}</span>
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => navigate('/masa')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-aegean)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-aegean-dark)]"
-            >
-              Masama Dön
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
-        ) : null}
-
-        <section className="mb-4 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="text-lg font-bold text-[var(--text-ink)]">
+        <section className="mb-5">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <h2 className="font-display text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] text-[var(--color-maritime-ink)] sm:text-[30px]">
               Müsait Masanızı Seçin
             </h2>
-            <p className="text-sm text-[var(--text-muted)]">
-              Boş bir masaya tıklayıp oturabilir veya dolu masaya 4 haneli kodla
-              katılabilirsiniz.
-            </p>
+            {!loading ? (
+              <span className="inline-flex shrink-0 items-center rounded-full border border-[var(--color-olive-bay-border)] bg-[var(--color-olive-bay-bg)] px-3 py-1 text-xs font-bold text-[var(--color-olive-bay-fg)] tabular-nums">
+                {availableCount} / {tables.length} Müsait
+              </span>
+            ) : null}
           </div>
-          {!loading ? (
-            <span className="rounded-full bg-[var(--status-available-bg)] px-3 py-1 text-xs font-bold text-[var(--status-available-fg)] tabular-nums">
-              {availableCount} / {tables.length} Müsait
-            </span>
-          ) : null}
+          <p className="mt-2 max-w-[46ch] text-sm leading-relaxed text-[var(--color-coastal-slate)]">
+            Boş bir şezlong veya masaya dokunup oturabilir, dolu bir masaya 4
+            haneli kodla katılabilirsiniz.
+          </p>
         </section>
 
         <div
           role="tablist"
           aria-label="Mekan bölgeleri"
-          className="mb-5 flex gap-2 overflow-x-auto pb-1"
+          className="no-scrollbar -mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1"
         >
           <button
             type="button"
             role="tab"
             aria-selected={zoneFilter === 'all'}
             onClick={() => setZoneFilter('all')}
-            className={`shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
+            className={`inline-flex min-h-[44px] shrink-0 items-center rounded-full border px-4 text-[13px] font-semibold transition-colors duration-150 ${
               zoneFilter === 'all'
-                ? 'border-[var(--accent-aegean)] bg-[var(--accent-aegean)] text-white'
-                : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-ink)] hover:bg-[var(--bg-surface-muted)]'
+                ? 'border-[var(--color-aegean-deep)] bg-[var(--color-aegean-deep)] text-[var(--color-limewash-white)]'
+                : 'border-[var(--color-sandstone-border)] bg-[var(--color-limewash-white)] text-[var(--color-maritime-ink)] hover:bg-[var(--color-stone-linen)]'
             }`}
           >
             Tümü
@@ -260,21 +269,22 @@ export function TableSelectionPage() {
             const zoneAvail = tables.filter(
               (t) => t.zone === zone && t.status === 'available',
             ).length;
+            const selected = zoneFilter === zone;
             return (
               <button
                 key={zone}
                 type="button"
                 role="tab"
-                aria-selected={zoneFilter === zone}
+                aria-selected={selected}
                 onClick={() => setZoneFilter(zone)}
-                className={`shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
-                  zoneFilter === zone
-                    ? 'border-[var(--accent-aegean)] bg-[var(--accent-aegean)] text-white'
-                    : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-ink)] hover:bg-[var(--bg-surface-muted)]'
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-4 text-[13px] font-semibold transition-colors duration-150 ${
+                  selected
+                    ? 'border-[var(--color-aegean-deep)] bg-[var(--color-aegean-deep)] text-[var(--color-limewash-white)]'
+                    : 'border-[var(--color-sandstone-border)] bg-[var(--color-limewash-white)] text-[var(--color-maritime-ink)] hover:bg-[var(--color-stone-linen)]'
                 }`}
               >
-                {TABLE_ZONE_LABELS[zone]}{' '}
-                <span className="ml-1 opacity-75 tabular-nums">({zoneAvail})</span>
+                <span>{TABLE_ZONE_LABELS[zone]}</span>
+                <span className="opacity-80 tabular-nums">({zoneAvail})</span>
               </button>
             );
           })}
@@ -290,35 +300,48 @@ export function TableSelectionPage() {
             {Array.from({ length: 8 }).map((_, i) => (
               <div
                 key={i}
-                className="h-28 animate-pulse rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-muted)]"
+                className="min-h-[124px] animate-pulse rounded-[16px] border border-[var(--color-sandstone-border)] bg-[var(--color-stone-linen)]"
               />
             ))}
           </div>
         ) : loadError ? (
           <div
             role="alert"
-            className="rounded-2xl border border-[#ebc5ba] bg-[#fdf1ed] p-6 text-center"
+            className="rounded-[16px] border border-[var(--color-terracotta-border)] bg-[var(--color-terracotta-blush)] p-6 text-center"
           >
-            <p className="text-sm font-semibold text-[#8c2f16]">{loadError}</p>
+            <p className="text-sm font-semibold text-[var(--color-terracotta-ink)]">
+              {loadError}
+            </p>
             <button
               type="button"
               onClick={() => {
                 setLoading(true);
                 void loadData();
               }}
-              className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-aegean)] px-4 py-2 text-sm font-semibold text-white"
+              className="mt-4 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] bg-[var(--color-aegean-deep)] px-5 text-sm font-semibold text-[var(--color-limewash-white)] transition-colors hover:bg-[var(--color-aegean-abyss)]"
             >
-              <RefreshCw className="h-4 w-4" />
-              Tekrar Dene
+              <RefreshCw className="h-4 w-4" aria-hidden="true" />
+              <span>Tekrar Dene</span>
             </button>
           </div>
         ) : filteredTables.length === 0 ? (
-          <p
+          <div
             role="status"
-            className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center text-sm text-[var(--text-muted)]"
+            className="rounded-[16px] border border-[var(--color-sandstone-border)] bg-[var(--color-limewash-white)] p-7 text-center"
           >
-            Bu bölgede gösterilecek masa bulunamadı.
-          </p>
+            <p className="text-sm font-medium text-[var(--color-coastal-slate)]">
+              Bu bölgede gösterilecek masa bulunamadı.
+            </p>
+            {zoneFilter !== 'all' ? (
+              <button
+                type="button"
+                onClick={() => setZoneFilter('all')}
+                className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-[12px] border border-[var(--color-sandstone-border)] bg-[var(--color-sunlit-sand)] px-4 text-sm font-semibold text-[var(--color-maritime-ink)] transition-colors hover:bg-[var(--color-stone-linen)]"
+              >
+                Tüm Masaları Göster
+              </button>
+            ) : null}
+          </div>
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
             {filteredTables.map((table) => {
@@ -327,6 +350,7 @@ export function TableSelectionPage() {
                 <button
                   key={table.id}
                   type="button"
+                  aria-label={`${table.name}, ${TABLE_ZONE_LABELS[table.zone]}, ${table.capacity} kişilik, ${isAvailable ? 'Müsait — oturmak için dokunun' : 'Dolu — kodla katılmak için dokunun'}`}
                   onClick={() => {
                     if (isAvailable) {
                       setClaimError(null);
@@ -336,28 +360,40 @@ export function TableSelectionPage() {
                       setJoinTarget(table);
                     }
                   }}
-                  className={`flex flex-col justify-between rounded-2xl border p-3.5 text-left transition-colors ${
+                  className={`flex min-h-[124px] flex-col justify-between rounded-[16px] border p-3.5 text-left transition-[border-color,background-color,transform] duration-150 active:scale-[0.985] sm:p-4 ${
                     isAvailable
-                      ? 'border-[#b9dfc9] bg-[var(--bg-surface)] hover:border-[var(--accent-aegean)] hover:bg-[#fafdfc]'
-                      : 'border-[var(--border-subtle)] bg-[var(--bg-surface-muted)]/75 hover:border-[#bbaea0]'
+                      ? 'border-[var(--color-olive-bay-border)] bg-[var(--color-limewash-white)] hover:border-[var(--color-aegean-deep)]'
+                      : 'border-[var(--color-sandstone-border)] bg-[var(--color-stone-linen)]/85 hover:border-[var(--color-warm-clay-border)]'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="text-base font-bold text-[var(--text-ink)]">
-                      {table.name}
-                    </span>
+                  <div>
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="text-[16px] font-bold leading-snug text-[var(--color-maritime-ink)]">
+                        {table.name}
+                      </span>
+                      <span className="inline-flex shrink-0 items-center gap-1 pt-0.5 text-xs font-semibold text-[var(--color-coastal-slate)] tabular-nums">
+                        <Users className="h-3.5 w-3.5" aria-hidden="true" />
+                        {table.capacity}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs font-medium text-[var(--color-coastal-slate)]">
+                      {TABLE_ZONE_LABELS[table.zone]}
+                    </p>
                   </div>
 
-                  <p className="mt-1 text-xs text-[var(--text-muted)]">
-                    {TABLE_ZONE_LABELS[table.zone]}
-                  </p>
-
-                  <div className="mt-3 flex items-center justify-between gap-2">
+                  <div className="mt-4 flex items-center justify-between gap-2">
                     <TableStatusBadge status={table.status} />
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[var(--text-muted)] tabular-nums">
-                      <Users className="h-3.5 w-3.5" />
-                      {table.capacity}
-                    </span>
+                    {isAvailable ? (
+                      <ArrowRight
+                        className="h-4 w-4 shrink-0 text-[var(--color-aegean-deep)]"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <KeyRound
+                        className="h-3.5 w-3.5 shrink-0 text-[var(--color-warm-clay-fg)]"
+                        aria-hidden="true"
+                      />
+                    )}
                   </div>
                 </button>
               );
@@ -365,6 +401,31 @@ export function TableSelectionPage() {
           </div>
         )}
       </main>
+
+      {activeSession ? (
+        <div className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-[var(--color-aegean-border)] bg-[var(--color-limewash-white)]/95 px-4 pt-3 backdrop-blur">
+          <div className="mx-auto max-w-4xl">
+            <button
+              type="button"
+              onClick={() => navigate('/masa')}
+              className="flex min-h-[52px] w-full items-center justify-between gap-3 rounded-[16px] bg-[var(--color-aegean-deep)] px-4 py-3 text-left text-[var(--color-limewash-white)] transition-[background-color,transform] duration-150 hover:bg-[var(--color-aegean-abyss)] active:scale-[0.99]"
+            >
+              <span className="min-w-0 truncate text-sm font-semibold">
+                <strong className="font-bold">
+                  {activeSession.table.name}
+                </strong>{' '}
+                <span className="text-white/90 tabular-nums">
+                  · Kod: {activeSession.joinCode}
+                </span>
+              </span>
+              <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold">
+                <span>Masama Dön</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
+            </button>
+          </div>
+        </div>
+      ) : null}
 
       <ClaimTableSheet
         table={claimTarget}

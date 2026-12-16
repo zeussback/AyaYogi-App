@@ -47,7 +47,7 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/45 p-0 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--scrim-modal)] p-0 sm:items-center sm:p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           onClose();
@@ -59,20 +59,24 @@ export function Modal({
         aria-modal="true"
         aria-labelledby="modal-title"
         aria-describedby={description ? 'modal-desc' : undefined}
-        className="w-full max-w-md rounded-t-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-lg sm:rounded-2xl"
+        className="sheet-enter w-full max-w-md rounded-t-[20px] border border-[var(--color-sandstone-border)] bg-[var(--color-limewash-white)] px-5 pt-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[var(--shadow-sheet)] sm:rounded-[16px] sm:p-5"
       >
+        <div
+          aria-hidden="true"
+          className="mx-auto mb-3 h-1 w-10 rounded-full bg-[var(--color-sandstone-border)] sm:hidden"
+        />
         <div className="flex items-start justify-between gap-3">
-          <div>
+          <div className="min-w-0">
             <h2
               id="modal-title"
-              className="text-lg font-semibold text-[var(--text-ink)]"
+              className="text-lg font-bold leading-snug text-[var(--color-maritime-ink)]"
             >
               {title}
             </h2>
             {description ? (
               <p
                 id="modal-desc"
-                className="mt-1 text-sm text-[var(--text-muted)]"
+                className="mt-1 text-sm text-[var(--color-coastal-slate)]"
               >
                 {description}
               </p>
@@ -83,9 +87,9 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Kapat"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-sand)] text-[var(--text-ink)] hover:bg-[var(--bg-surface-muted)]"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-[var(--color-sandstone-border)] bg-[var(--color-sunlit-sand)] text-[var(--color-maritime-ink)] transition-colors hover:bg-[var(--color-stone-linen)]"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
