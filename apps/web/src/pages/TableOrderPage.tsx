@@ -315,60 +315,70 @@ export function TableOrderPage() {
 
   if (loading || !session) {
     return (
-      <div className="min-h-screen bg-[var(--bg-sand)] p-4">
+      <div className="min-h-screen bg-[var(--color-sunlit-sand)] p-4">
         <div className="mx-auto max-w-4xl space-y-4">
-          <div className="h-20 animate-pulse rounded-2xl bg-[var(--bg-surface-muted)]" />
-          <div className="h-40 animate-pulse rounded-2xl bg-[var(--bg-surface-muted)]" />
+          <div className="h-24 animate-pulse rounded-[16px] border border-[var(--color-sandstone-border)] bg-[var(--color-stone-linen)]" />
+          <div className="h-44 animate-pulse rounded-[16px] border border-[var(--color-sandstone-border)] bg-[var(--color-stone-linen)]" />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[var(--bg-sand)] pb-28">
-      <header className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur">
+    <div
+      className={`min-h-screen overflow-x-hidden bg-[var(--color-sunlit-sand)] ${
+        cartCount > 0 ? 'pb-32' : 'pb-10'
+      }`}
+    >
+      <header className="sticky top-0 z-20 border-b border-[var(--color-sandstone-border)] bg-[var(--color-limewash-white)]/95 backdrop-blur">
         <div className="mx-auto max-w-4xl px-4 py-3">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
+            <div className="flex min-w-0 items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => navigate('/')}
                 aria-label="Masalar listesine dön"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sand)] text-[var(--text-ink)] hover:bg-[var(--bg-surface-muted)]"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-[var(--color-sandstone-border)] bg-[var(--color-sunlit-sand)] text-[var(--color-maritime-ink)] transition-colors hover:bg-[var(--color-stone-linen)]"
               >
-                <ArrowLeft className="h-4 w-4" />
+                <ArrowLeft className="h-5 w-5" aria-hidden="true" />
               </button>
-              <div>
-                <h1 className="text-base font-bold leading-tight text-[var(--text-ink)]">
+              <div className="min-w-0">
+                <h1 className="font-display truncate text-[20px] font-semibold leading-tight tracking-[-0.02em] text-[var(--color-maritime-ink)]">
                   {session.table.name}
                 </h1>
-                <p className="text-xs text-[var(--text-muted)]">
+                <p className="truncate text-xs font-medium text-[var(--color-coastal-slate)]">
                   {TABLE_ZONE_LABELS[session.table.zone]}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <ConnectionPill state={wsState} />
               {session.orders.length === 0 ? (
                 <button
                   type="button"
                   onClick={() => setLeaveModalOpen(true)}
-                  className="inline-flex items-center gap-1 rounded-full border border-[#ebc5ba] bg-[#fdf1ed] px-3 py-1 text-xs font-semibold text-[#8c2f16] hover:bg-[#fae2db]"
+                  aria-label="Masadan Ayrıl"
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-terracotta-border)] bg-[var(--color-terracotta-blush)] px-3 text-xs font-semibold text-[var(--color-terracotta-ink)] transition-colors hover:bg-[#fae2db]"
                 >
-                  <LogOut className="h-3.5 w-3.5" />
-                  Masadan Ayrıl
+                  <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>
+                    <span className="hidden sm:inline">Masadan </span>Ayrıl
+                  </span>
                 </button>
               ) : null}
             </div>
           </div>
 
-          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sand)] px-3 py-2">
-            <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-              <KeyRound className="h-4 w-4 text-[var(--accent-aegean)]" />
-              <span>
+          <div className="mt-2.5 flex items-center justify-between gap-2 rounded-[12px] border border-[var(--color-sandstone-border)] bg-[var(--color-sunlit-sand)] px-3 py-1.5">
+            <div className="flex min-w-0 items-center gap-2 text-xs text-[var(--color-coastal-slate)]">
+              <KeyRound
+                className="h-4 w-4 shrink-0 text-[var(--color-aegean-deep)]"
+                aria-hidden="true"
+              />
+              <span className="truncate">
                 Masa Kodu:{' '}
-                <strong className="text-sm tracking-widest text-[var(--text-ink)] tabular-nums">
+                <strong className="text-[15px] font-bold tracking-[0.22em] text-[var(--color-maritime-ink)] tabular-nums">
                   {session.joinCode}
                 </strong>
               </span>
@@ -379,17 +389,20 @@ export function TableOrderPage() {
             <button
               type="button"
               onClick={handleCopyCode}
-              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-white px-2.5 py-1 text-xs font-semibold text-[var(--text-ink)] hover:bg-[var(--bg-surface-muted)]"
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[10px] border border-[var(--color-sandstone-border)] bg-[var(--color-limewash-white)] px-3.5 text-xs font-semibold text-[var(--color-maritime-ink)] transition-colors hover:bg-[var(--color-stone-linen)]"
             >
               {copiedCode ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-[#12613a]" />
-                  Kopyalandı
+                  <Check
+                    className="h-3.5 w-3.5 text-[var(--color-olive-bay-fg)]"
+                    aria-hidden="true"
+                  />
+                  <span>Kopyalandı</span>
                 </>
               ) : (
                 <>
-                  <Copy className="h-3.5 w-3.5" />
-                  Kopyala
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Kopyala</span>
                 </>
               )}
             </button>
@@ -405,10 +418,10 @@ export function TableOrderPage() {
               role="tab"
               aria-selected={activeTab === 'menu'}
               onClick={() => setActiveTab('menu')}
-              className={`rounded-xl py-2 text-sm font-semibold transition-colors ${
+              className={`min-h-[44px] rounded-[12px] text-sm font-semibold transition-colors duration-150 ${
                 activeTab === 'menu'
-                  ? 'bg-[var(--accent-aegean)] text-white'
-                  : 'bg-[var(--bg-sand)] text-[var(--text-ink)] hover:bg-[var(--bg-surface-muted)]'
+                  ? 'bg-[var(--color-aegean-deep)] text-[var(--color-limewash-white)]'
+                  : 'border border-[var(--color-sandstone-border)] bg-[var(--color-sunlit-sand)] text-[var(--color-maritime-ink)] hover:bg-[var(--color-stone-linen)]'
               }`}
             >
               Menü
@@ -418,10 +431,10 @@ export function TableOrderPage() {
               role="tab"
               aria-selected={activeTab === 'orders'}
               onClick={() => setActiveTab('orders')}
-              className={`rounded-xl py-2 text-sm font-semibold transition-colors ${
+              className={`min-h-[44px] rounded-[12px] text-sm font-semibold transition-colors duration-150 ${
                 activeTab === 'orders'
-                  ? 'bg-[var(--accent-aegean)] text-white'
-                  : 'bg-[var(--bg-sand)] text-[var(--text-ink)] hover:bg-[var(--bg-surface-muted)]'
+                  ? 'bg-[var(--color-aegean-deep)] text-[var(--color-limewash-white)]'
+                  : 'border border-[var(--color-sandstone-border)] bg-[var(--color-sunlit-sand)] text-[var(--color-maritime-ink)] hover:bg-[var(--color-stone-linen)]'
               }`}
             >
               Siparişlerim ({session.orders.length})
@@ -452,7 +465,7 @@ export function TableOrderPage() {
       </main>
 
       {cartCount > 0 ? (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 p-3 backdrop-blur">
+        <div className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-[var(--color-sandstone-border)] bg-[var(--color-limewash-white)]/95 px-4 pt-3 backdrop-blur">
           <div className="mx-auto max-w-4xl">
             <button
               type="button"
@@ -460,13 +473,16 @@ export function TableOrderPage() {
                 setOrderError(null);
                 setCartOpen(true);
               }}
-              className="flex w-full items-center justify-between rounded-2xl bg-[var(--accent-terracotta)] px-4 py-3.5 text-white hover:bg-[#ad4c2d]"
+              className="flex min-h-[52px] w-full items-center justify-between gap-3 rounded-[16px] bg-[var(--color-cesme-terracotta)] px-4 py-3 text-[var(--color-limewash-white)] transition-[background-color,transform] duration-150 hover:bg-[var(--color-terracotta-baked)] active:scale-[0.99]"
             >
-              <span className="inline-flex items-center gap-2 text-sm font-bold">
-                <ShoppingBag className="h-5 w-5" />
-                Sepeti Onayla ({cartCount} ürün)
+              <span className="inline-flex min-w-0 items-center gap-2 text-[15px] font-bold">
+                <ShoppingBag className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span>Sepeti Onayla</span>
+                <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs font-bold tabular-nums">
+                  {cartCount} ürün
+                </span>
               </span>
-              <span className="text-base font-bold tabular-nums">
+              <span className="shrink-0 text-[16px] font-bold tabular-nums">
                 {formatKurus(cartTotalKurus)}
               </span>
             </button>
@@ -506,12 +522,12 @@ export function TableOrderPage() {
         title="Masadan Ayrıl"
         description="Henüz sipariş vermediğiniz için masayı boşaltıp başka bir masa seçebilirsiniz."
       >
-        <div className="flex gap-2.5">
+        <div className="flex gap-2.5 pt-1">
           <button
             type="button"
             onClick={() => setLeaveModalOpen(false)}
             disabled={leaving}
-            className="flex-1 rounded-xl border border-[var(--border-subtle)] px-4 py-2.5 text-sm font-semibold text-[var(--text-ink)] hover:bg-[var(--bg-sand)]"
+            className="min-h-[52px] flex-1 rounded-[12px] border border-[var(--color-sandstone-border)] bg-[var(--color-limewash-white)] px-4 text-[15px] font-semibold text-[var(--color-maritime-ink)] transition-[background-color,transform] duration-150 hover:bg-[var(--color-sunlit-sand)] active:scale-[0.99] disabled:opacity-50"
           >
             Vazgeç
           </button>
@@ -519,7 +535,7 @@ export function TableOrderPage() {
             type="button"
             onClick={handleLeaveTable}
             disabled={leaving}
-            className="flex-1 rounded-xl bg-[var(--accent-terracotta)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#ad4c2d] disabled:opacity-60"
+            className="min-h-[52px] flex-1 rounded-[12px] bg-[var(--color-cesme-terracotta)] px-4 text-[15px] font-semibold text-[var(--color-limewash-white)] transition-[background-color,transform] duration-150 hover:bg-[var(--color-terracotta-baked)] active:scale-[0.99] disabled:opacity-60"
           >
             {leaving ? 'Çıkılıyor...' : 'Evet, Masayı Bırak'}
           </button>
