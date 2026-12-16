@@ -1,11 +1,5 @@
-import {
-  ArrowLeft,
-  Check,
-  Copy,
-  KeyRound,
-  LogOut,
-  ShoppingBag,
-} from 'lucide-react';
+import gsap from 'gsap';
+import { ShoppingBag } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -29,9 +23,10 @@ import {
 } from '../api/storage';
 import { RealtimeClient, type ConnectionState } from '../api/wsClient';
 import { CartDrawer, type CartEntry } from '../components/CartDrawer';
-import { ConnectionPill } from '../components/ConnectionPill';
+import { CustomerLayout } from '../components/CustomerLayout';
 import { MenuSection } from '../components/MenuSection';
 import { Modal } from '../components/Modal';
+import { OrderConfirmationToast } from '../components/OrderConfirmationToast';
 import { OrdersList } from '../components/OrdersList';
 import { ToastBanner, type ToastMessage } from '../components/ToastBanner';
 
@@ -59,11 +54,25 @@ export function TableOrderPage() {
   const [leaving, setLeaving] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
   const [toast, setToast] = useState<ToastMessage | null>(null);
+  const [orderConfirmToast, setOrderConfirmToast] = useState<{
+    key: number;
+    message: string;
+  } | null>(null);
+
+  const cartBarRef = useRef<HTMLButtonElement>(null);
+  const cartTextRef = useRef<HTMLSpanElement>(null);
+  const prevCartCountRef = useRef(0);
 
   const toastIdRef = useRef(1);
   const showToast = useCallback((tone: ToastMessage['tone'], text: string) => {
     toastIdRef.current += 1;
     setToast({ id: toastIdRef.current, tone, text });
+  }, []);
+
+  const confirmKeyRef = useRef(1);
+  const showOrderConfirmation = useCallback((message: string) => {
+    confirmKeyRef.current += 1;
+    setOrderConfirmToast({ key: confirmKeyRef.current, message });
   }, []);
 
   const redirectToTables = useCallback(
@@ -207,6 +216,44 @@ export function TableOrderPage() {
     0,
   );
 
+  useEffect(() => {
+    const prevCount = prevCartCountRef.current;
+    prevCartCountRef.current = cartCount;
+
+    const barEl = cartBarRef.current;
+    const textEl = cartTextRef.current;
+    if (!barEl || cartCount <= 0) {
+      return;
+    }
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      return;
+    }
+
+    gsap.killTweensOf([barEl, textEl]);
+    if (prevCount === 0) {
+      gsap.fromTo(
+        barEl,
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.25, ease: 'power2.out' },
+      );
+    } else if (prevCount !== cartCount) {
+      gsap.fromTo(
+        barEl,
+        { scale: 0.97 },
+        { scale: 1, duration: 0.25, ease: 'power2.out' },
+      );
+      if (textEl) {
+        gsap.fromTo(
+          textEl,
+          { opacity: 0.72 },
+          { opacity: 1, duration: 0.25, ease: 'power2.out' },
+        );
+      }
+    }
+  }, [cartCount]);
+
   const handleIncrement = (itemId: string) => {
     setCart((prev) => ({
       ...prev,
@@ -260,7 +307,7 @@ export function TableOrderPage() {
       setNote('');
       setCartOpen(false);
       setActiveTab('orders');
-      showToast('success', 'Siparişiniz alındı ve mutfağa iletildi.');
+      showOrderConfirmation('Siparişiniz alındı ve mutfağa iletildi.');
     } catch (err) {
       if (
         err instanceof ApiClientError &&
@@ -315,178 +362,112 @@ export function TableOrderPage() {
 
   if (loading || !session) {
     return (
-      <div className="min-h-screen bg-[var(--color-sunlit-sand)] p-4">
-        <div className="mx-auto max-w-4xl space-y-4">
-          <div className="h-24 animate-pulse rounded-[16px] border border-[var(--color-sandstone-border)] bg-[var(--color-stone-linen)]" />
-          <div className="h-44 animate-pulse rounded-[16px] border border-[var(--color-sandstone-border)] bg-[var(--color-stone-linen)]" />
+      <CustomerLayout wsState={wsState} onBack={() => navigate('/')}>
+        <div className="space-y-4">
+          <div className="h-24 animate-pulse rounded-[18px] border border-[var(--color-sandstone-border)] bg-[var(--color-stone-linen)]" />
+          <div className="h-44 animate-pulse rounded-[18px] border border-[var(--color-sandstone-border)] bg-[var(--color-stone-linen)]" />
         </div>
-      </div>
+      </CustomerLayout>
     );
   }
 
   return (
-    <div
-      className={`min-h-screen overflow-x-hidden bg-[var(--color-sunlit-sand)] ${
-        cartCount > 0 ? 'pb-32' : 'pb-10'
-      }`}
-    >
-      <header className="sticky top-0 z-20 border-b border-[var(--color-sandstone-border)] bg-[var(--color-limewash-white)]/95 backdrop-blur">
-        <div className="mx-auto max-w-4xl px-4 py-3">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => navigate('/')}
-                aria-label="Masalar listesine dön"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border border-[var(--color-sandstone-border)] bg-[var(--color-sunlit-sand)] text-[var(--color-maritime-ink)] transition-colors hover:bg-[var(--color-stone-linen)]"
-              >
-                <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-              </button>
-              <div className="min-w-0">
-                <h1 className="font-display truncate text-[20px] font-semibold leading-tight tracking-[-0.02em] text-[var(--color-maritime-ink)]">
-                  {session.table.name}
-                </h1>
-                <p className="truncate text-xs font-medium text-[var(--color-coastal-slate)]">
-                  {TABLE_ZONE_LABELS[session.table.zone]}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-              <ConnectionPill state={wsState} />
-              {session.orders.length === 0 ? (
-                <button
-                  type="button"
-                  onClick={() => setLeaveModalOpen(true)}
-                  aria-label="Masadan Ayrıl"
-                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-terracotta-border)] bg-[var(--color-terracotta-blush)] px-3 text-xs font-semibold text-[var(--color-terracotta-ink)] transition-colors hover:bg-[#fae2db]"
-                >
-                  <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>
-                    <span className="hidden sm:inline">Masadan </span>Ayrıl
-                  </span>
-                </button>
-              ) : null}
-            </div>
-          </div>
-
-          <div className="mt-2.5 flex items-center justify-between gap-2 rounded-[12px] border border-[var(--color-sandstone-border)] bg-[var(--color-sunlit-sand)] px-3 py-1.5">
-            <div className="flex min-w-0 items-center gap-2 text-xs text-[var(--color-coastal-slate)]">
-              <KeyRound
-                className="h-4 w-4 shrink-0 text-[var(--color-aegean-deep)]"
-                aria-hidden="true"
-              />
-              <span className="truncate">
-                Masa Kodu:{' '}
-                <strong className="text-[15px] font-bold tracking-[0.22em] text-[var(--color-maritime-ink)] tabular-nums">
-                  {session.joinCode}
-                </strong>
-              </span>
-              <span className="hidden sm:inline">
-                (Arkadaşlarınız bu kodla masaya katılabilir)
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={handleCopyCode}
-              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-[10px] border border-[var(--color-sandstone-border)] bg-[var(--color-limewash-white)] px-3.5 text-xs font-semibold text-[var(--color-maritime-ink)] transition-colors hover:bg-[var(--color-stone-linen)]"
-            >
-              {copiedCode ? (
-                <>
-                  <Check
-                    className="h-3.5 w-3.5 text-[var(--color-olive-bay-fg)]"
-                    aria-hidden="true"
-                  />
-                  <span>Kopyalandı</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Kopyala</span>
-                </>
-              )}
-            </button>
-          </div>
-
-          <div
-            role="tablist"
-            aria-label="Masa görünümü sekmeleri"
-            className="mt-3 grid grid-cols-2 gap-2"
+    <CustomerLayout
+      wsState={wsState}
+      onBack={() => navigate('/')}
+      onLeaveTable={
+        session.orders.length === 0 ? () => setLeaveModalOpen(true) : undefined
+      }
+      bottomPaddingClass={cartCount > 0 ? 'pb-28' : 'pb-10'}
+      activeTable={{
+        name: session.table.name,
+        zoneLabel: TABLE_ZONE_LABELS[session.table.zone],
+        joinCode: session.joinCode,
+        onCopyCode: handleCopyCode,
+        copiedCode,
+      }}
+      subHeader={
+        <div
+          role="tablist"
+          aria-label="Masa görünümü sekmeleri"
+          className="grid grid-cols-2"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'menu'}
+            onClick={() => setActiveTab('menu')}
+            className={`min-h-[46px] border-b-2 text-[14px] transition-colors duration-150 ${
+              activeTab === 'menu'
+                ? 'border-[var(--color-aegean-deep)] font-bold text-[var(--color-aegean-deep)]'
+                : 'border-transparent font-medium text-[var(--color-coastal-slate)] hover:text-[var(--color-maritime-ink)]'
+            }`}
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'menu'}
-              onClick={() => setActiveTab('menu')}
-              className={`min-h-[44px] rounded-[12px] text-sm font-semibold transition-colors duration-150 ${
-                activeTab === 'menu'
-                  ? 'bg-[var(--color-aegean-deep)] text-[var(--color-limewash-white)]'
-                  : 'border border-[var(--color-sandstone-border)] bg-[var(--color-sunlit-sand)] text-[var(--color-maritime-ink)] hover:bg-[var(--color-stone-linen)]'
-              }`}
-            >
-              Menü
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'orders'}
-              onClick={() => setActiveTab('orders')}
-              className={`min-h-[44px] rounded-[12px] text-sm font-semibold transition-colors duration-150 ${
-                activeTab === 'orders'
-                  ? 'bg-[var(--color-aegean-deep)] text-[var(--color-limewash-white)]'
-                  : 'border border-[var(--color-sandstone-border)] bg-[var(--color-sunlit-sand)] text-[var(--color-maritime-ink)] hover:bg-[var(--color-stone-linen)]'
-              }`}
-            >
-              Siparişlerim ({session.orders.length})
-            </button>
-          </div>
+            Menü
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'orders'}
+            onClick={() => setActiveTab('orders')}
+            className={`min-h-[46px] border-b-2 text-[14px] tabular-nums transition-colors duration-150 ${
+              activeTab === 'orders'
+                ? 'border-[var(--color-aegean-deep)] font-bold text-[var(--color-aegean-deep)]'
+                : 'border-transparent font-medium text-[var(--color-coastal-slate)] hover:text-[var(--color-maritime-ink)]'
+            }`}
+          >
+            Siparişlerim ({session.orders.length})
+          </button>
         </div>
-      </header>
+      }
+    >
+      <OrderConfirmationToast
+        message={orderConfirmToast?.message ?? null}
+        triggerKey={orderConfirmToast?.key ?? 0}
+        onDismiss={() => setOrderConfirmToast(null)}
+      />
 
-      <main className="mx-auto max-w-4xl px-4 py-5">
-        <ToastBanner toast={toast} onDismiss={() => setToast(null)} />
+      <ToastBanner toast={toast} onDismiss={() => setToast(null)} />
 
-        {activeTab === 'menu' ? (
-          <MenuSection
-            categories={categories}
-            selectedCategoryId={selectedCategoryId}
-            onSelectCategory={setSelectedCategoryId}
-            cart={cart}
-            onIncrement={handleIncrement}
-            onDecrement={handleDecrement}
-          />
-        ) : (
-          <OrdersList
-            orders={session.orders}
-            totalKurus={session.totalKurus}
-            onGoToMenu={() => setActiveTab('menu')}
-          />
-        )}
-      </main>
+      {activeTab === 'menu' ? (
+        <MenuSection
+          categories={categories}
+          selectedCategoryId={selectedCategoryId}
+          onSelectCategory={setSelectedCategoryId}
+          cart={cart}
+          onIncrement={handleIncrement}
+          onDecrement={handleDecrement}
+        />
+      ) : (
+        <OrdersList
+          orders={session.orders}
+          totalKurus={session.totalKurus}
+          onGoToMenu={() => setActiveTab('menu')}
+        />
+      )}
 
       {cartCount > 0 ? (
-        <div className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-[var(--color-sandstone-border)] bg-[var(--color-limewash-white)]/95 px-4 pt-3 backdrop-blur">
-          <div className="mx-auto max-w-4xl">
-            <button
-              type="button"
-              onClick={() => {
-                setOrderError(null);
-                setCartOpen(true);
-              }}
-              className="flex min-h-[52px] w-full items-center justify-between gap-3 rounded-[16px] bg-[var(--color-cesme-terracotta)] px-4 py-3 text-[var(--color-limewash-white)] transition-[background-color,transform] duration-150 hover:bg-[var(--color-terracotta-baked)] active:scale-[0.99]"
+        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-5 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <button
+            ref={cartBarRef}
+            type="button"
+            onClick={() => {
+              setOrderError(null);
+              setCartOpen(true);
+            }}
+            className="pointer-events-auto mx-auto flex min-h-[54px] w-full max-w-[calc(28rem-2.5rem)] items-center justify-between gap-2 rounded-[16px] bg-[var(--color-cesme-terracotta)] px-4 text-[var(--color-limewash-white)] shadow-[0_14px_28px_-10px_rgba(140,47,22,0.55)] transition-[background-color,transform] duration-150 hover:bg-[var(--color-terracotta-baked)] active:scale-[0.99]"
+          >
+            <span
+              ref={cartTextRef}
+              className="inline-flex min-w-0 items-center gap-2 text-[14px] font-bold tabular-nums"
             >
-              <span className="inline-flex min-w-0 items-center gap-2 text-[15px] font-bold">
-                <ShoppingBag className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span>Sepeti Onayla</span>
-                <span className="rounded-full bg-white/20 px-2 py-0.5 text-xs font-bold tabular-nums">
-                  {cartCount} ürün
-                </span>
-              </span>
-              <span className="shrink-0 text-[16px] font-bold tabular-nums">
+              <ShoppingBag className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="truncate">
+                Sepeti Görüntüle • {cartCount} Ürün •{' '}
                 {formatKurus(cartTotalKurus)}
               </span>
-            </button>
-          </div>
+            </span>
+          </button>
         </div>
       ) : null}
 
@@ -541,6 +522,6 @@ export function TableOrderPage() {
           </button>
         </div>
       </Modal>
-    </div>
+    </CustomerLayout>
   );
 }
