@@ -18,19 +18,24 @@ export function OrdersList({
     return (
       <div
         role="status"
-        className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-10 text-center"
+        className="rounded-[16px] border border-[var(--color-sandstone-border)] bg-[var(--color-limewash-white)] px-6 py-10 text-center"
       >
-        <ReceiptText className="mx-auto h-10 w-10 text-[var(--text-muted)]" />
-        <h3 className="mt-3 text-base font-semibold text-[var(--text-ink)]">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[12px] border border-[var(--color-sandstone-border)] bg-[var(--color-sunlit-sand)]">
+          <ReceiptText
+            className="h-6 w-6 text-[var(--color-aegean-deep)]"
+            aria-hidden="true"
+          />
+        </div>
+        <h3 className="font-display mt-4 text-[20px] font-semibold text-[var(--color-maritime-ink)]">
           Henüz sipariş vermediniz
         </h3>
-        <p className="mt-1 text-sm text-[var(--text-muted)]">
+        <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-coastal-slate)]">
           Menüden ürün ekleyerek masanız için ilk siparişinizi verebilirsiniz.
         </p>
         <button
           type="button"
           onClick={onGoToMenu}
-          className="mt-4 rounded-xl bg-[var(--accent-aegean)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-aegean-dark)]"
+          className="mt-5 inline-flex min-h-[48px] items-center justify-center rounded-[12px] bg-[var(--color-aegean-deep)] px-5 text-sm font-semibold text-[var(--color-limewash-white)] transition-[background-color,transform] duration-150 hover:bg-[var(--color-aegean-abyss)] active:scale-[0.99]"
         >
           Menüye Dön
         </button>
@@ -40,16 +45,16 @@ export function OrdersList({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3.5">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+      <div className="flex items-center justify-between gap-3 rounded-[16px] border border-[var(--color-aegean-border)] bg-[var(--color-aegean-mist)] px-4 py-4">
+        <div className="min-w-0">
+          <p className="text-[15px] font-bold text-[var(--color-maritime-ink)]">
             Masa Toplam Adisyonu
           </p>
-          <p className="text-xs text-[var(--text-muted)]">
+          <p className="mt-0.5 text-xs font-medium text-[var(--color-coastal-slate)]">
             {orders.length} sipariş · Ödeme kasada / garson ile yapılır
           </p>
         </div>
-        <p className="text-xl font-bold text-[var(--accent-aegean)] tabular-nums">
+        <p className="shrink-0 text-[22px] font-bold text-[var(--color-aegean-deep)] tabular-nums">
           {formatKurus(totalKurus)}
         </p>
       </div>
@@ -58,31 +63,33 @@ export function OrdersList({
         {orders.map((order, idx) => (
           <li
             key={order.id}
-            className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
+            className="rounded-[16px] border border-[var(--color-sandstone-border)] bg-[var(--color-limewash-white)] p-4"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-[var(--text-ink)]">
+                <span className="text-[15px] font-bold text-[var(--color-maritime-ink)]">
                   Sipariş #{orders.length - idx}
                 </span>
-                <span className="text-xs text-[var(--text-muted)] tabular-nums">
+                <span className="text-xs font-medium text-[var(--color-coastal-slate)] tabular-nums">
                   {formatTimeTR(order.createdAt)}
                 </span>
               </div>
               <OrderStatusBadge status={order.status} />
             </div>
 
-            <ul className="mt-3 space-y-1.5 border-t border-[var(--border-subtle)] pt-3">
+            <ul className="mt-3 space-y-2 border-t border-[var(--color-sandstone-border)] pt-3">
               {order.items.map((item) => (
                 <li
                   key={item.id}
                   className="flex items-center justify-between gap-3 text-sm"
                 >
-                  <span className="text-[var(--text-ink)]">
-                    <strong className="tabular-nums">{item.quantity}×</strong>{' '}
+                  <span className="text-[var(--color-maritime-ink)]">
+                    <strong className="font-bold tabular-nums">
+                      {item.quantity}×
+                    </strong>{' '}
                     {item.name}
                   </span>
-                  <span className="font-medium text-[var(--text-muted)] tabular-nums">
+                  <span className="shrink-0 font-medium text-[var(--color-coastal-slate)] tabular-nums">
                     {formatKurus(item.unitPriceKurus * item.quantity)}
                   </span>
                 </li>
@@ -90,13 +97,18 @@ export function OrdersList({
             </ul>
 
             {order.note ? (
-              <p className="mt-2.5 rounded-lg bg-[var(--bg-sand)] px-3 py-1.5 text-xs text-[var(--text-muted)]">
-                Not: <span className="text-[var(--text-ink)]">{order.note}</span>
+              <p className="mt-3 rounded-[10px] border border-[var(--color-sun-ochre-border)] bg-[var(--color-sun-ochre-bg)] px-3 py-2 text-xs font-medium text-[var(--color-sun-ochre-fg)]">
+                Not: {order.note}
               </p>
             ) : null}
 
-            <div className="mt-3 flex justify-end border-t border-[var(--border-subtle)] pt-2.5 text-sm font-bold text-[var(--text-ink)] tabular-nums">
-              Toplam: {formatKurus(order.totalKurus)}
+            <div className="mt-3 flex items-center justify-between border-t border-[var(--color-sandstone-border)] pt-3">
+              <span className="text-xs font-semibold text-[var(--color-coastal-slate)]">
+                Sipariş Toplamı
+              </span>
+              <span className="text-[15px] font-bold text-[var(--color-maritime-ink)] tabular-nums">
+                {formatKurus(order.totalKurus)}
+              </span>
             </div>
           </li>
         ))}

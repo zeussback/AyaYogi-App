@@ -13,16 +13,16 @@ export function ConnectionPill({ state }: { state: ConnectionState }) {
   return (
     <span
       aria-live="polite"
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${
+      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold ${
         isConnected
-          ? 'border-[#b9dfc9] bg-[#e7f6ee] text-[#12613a]'
-          : 'border-[#ecd7a4] bg-[#fcf6e5] text-[#7a5409]'
+          ? 'border-[var(--color-olive-bay-border)] bg-[var(--color-olive-bay-bg)] text-[var(--color-olive-bay-fg)]'
+          : 'border-[var(--color-sun-ochre-border)] bg-[var(--color-sun-ochre-bg)] text-[var(--color-sun-ochre-fg)]'
       }`}
     >
       {isConnected ? (
-        <Wifi className="h-3.5 w-3.5" />
+        <Wifi className="h-3.5 w-3.5" aria-hidden="true" />
       ) : (
-        <WifiOff className="h-3.5 w-3.5" />
+        <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
       )}
       <span>{label}</span>
     </span>

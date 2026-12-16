@@ -17,9 +17,11 @@ export function ToastBanner({ toast, onDismiss }: ToastBannerProps) {
   }
 
   const toneStyles = {
-    info: 'border-[#bdd6dc] bg-[#edf6f8] text-[#0c4654]',
-    success: 'border-[#b9dfc9] bg-[#e7f6ee] text-[#12613a]',
-    error: 'border-[#ebc5ba] bg-[#fdf1ed] text-[#8c2f16]',
+    info: 'border-[var(--color-aegean-border)] bg-[var(--color-aegean-mist)] text-[var(--color-aegean-abyss)]',
+    success:
+      'border-[var(--color-olive-bay-border)] bg-[var(--color-olive-bay-bg)] text-[var(--color-olive-bay-fg)]',
+    error:
+      'border-[var(--color-terracotta-border)] bg-[var(--color-terracotta-blush)] text-[var(--color-terracotta-ink)]',
   }[toast.tone];
 
   const Icon = {
@@ -32,19 +34,19 @@ export function ToastBanner({ toast, onDismiss }: ToastBannerProps) {
     <div
       role="status"
       aria-live="polite"
-      className={`mb-4 flex items-start justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-sm font-medium ${toneStyles}`}
+      className={`mb-4 flex items-center justify-between gap-2 rounded-[12px] border px-3.5 py-2.5 text-sm font-medium ${toneStyles}`}
     >
-      <div className="flex items-start gap-2.5">
-        <Icon className="mt-0.5 h-4 w-4 shrink-0" />
+      <div className="flex min-w-0 items-start gap-2.5">
+        <Icon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
         <span>{toast.text}</span>
       </div>
       <button
         type="button"
         onClick={onDismiss}
         aria-label="Bildirimi kapat"
-        className="rounded p-0.5 opacity-80 hover:opacity-100"
+        className="-mr-2 -my-1.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] opacity-80 transition-opacity hover:opacity-100"
       >
-        <X className="h-4 w-4" />
+        <X className="h-4 w-4" aria-hidden="true" />
       </button>
     </div>
   );
