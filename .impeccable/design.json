@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T01:15:00+03:00",
+  "title": "Design System: AyaYogi Beach — Çeşme",
+  "extensions": {
+    "colorMeta": {
+      "aegean-deep": {
+        "role": "primary",
+        "displayName": "Aegean Deep",
+        "canonical": "#0e5a6b",
+        "tonalRamp": ["#05232a", "#07343f", "#09414e", "#0e5a6b", "#247688", "#5098a7", "#9fcad3", "#edf6f8"]
+      },
+      "aegean-abyss": {
+        "role": "primary",
+        "displayName": "Aegean Abyss",
+        "canonical": "#09414e",
+        "tonalRamp": ["#041b21", "#062a33", "#09414e", "#0e5a6b", "#2a7585", "#5a9ba8", "#a4cdd6", "#eaf3f5"]
+      },
+      "aegean-mist": {
+        "role": "primary",
+        "displayName": "Aegean Mist",
+        "canonical": "#edf6f8",
+        "tonalRamp": ["#0a252b", "#133f48", "#1d5b68", "#357c8a", "#5ca1af", "#94c6d0", "#cbe4e9", "#edf6f8"]
+      },
+      "aegean-border": {
+        "role": "primary",
+        "displayName": "Aegean Border",
+        "canonical": "#9fcad3",
+        "tonalRamp": ["#0c282e", "#17424b", "#255e6a", "#3f7e8b", "#64a0ac", "#9fcad3", "#c8e3e8", "#edf6f8"]
+      },
+      "cesme-terracotta": {
+        "role": "secondary",
+        "displayName": "Çeşme Terracotta",
+        "canonical": "#c75b39",
+        "tonalRamp": ["#38170d", "#5e2817", "#8c3c23", "#ad4c2d", "#c75b39", "#db7e60", "#ebb29f", "#fdf1ed"]
+      },
+      "terracotta-baked": {
+        "role": "secondary",
+        "displayName": "Terracotta Baked",
+        "canonical": "#ad4c2d",
+        "tonalRamp": ["#33150b", "#562313", "#7d351e", "#ad4c2d", "#c75b39", "#da8063", "#eab4a2", "#fcf0ec"]
+      },
+      "terracotta-blush": {
+        "role": "secondary",
+        "displayName": "Terracotta Blush",
+        "canonical": "#fdf1ed",
+        "tonalRamp": ["#36170e", "#5b2819", "#8c2f16", "#b24c30", "#d17156", "#e49d88", "#f3cabf", "#fdf1ed"]
+      },
+      "terracotta-ink": {
+        "role": "secondary",
+        "displayName": "Terracotta Ink",
+        "canonical": "#8c2f16",
+        "tonalRamp": ["#2d0e06", "#4f1a0c", "#702511", "#8c2f16", "#b5492b", "#d17257", "#e8aa98", "#fdf1ed"]
+      },
+      "terracotta-border": {
+        "role": "secondary",
+        "displayName": "Terracotta Border",
+        "canonical": "#ebc5ba",
+        "tonalRamp": ["#331912", "#552b20", "#7d4233", "#a55e4d", "#c68271", "#da9f90", "#ebc5ba", "#fdf1ed"]
+      },
+      "sunlit-sand": {
+        "role": "neutral",
+        "displayName": "Sunlit Sand",
+        "canonical": "#f7f3eb",
+        "tonalRamp": ["#242019", "#3d372d", "#5c5446", "#807563", "#a79c88", "#cbc1af", "#e6dfd1", "#f7f3eb"]
+      },
+      "limewash-white": {
+        "role": "neutral",
+        "displayName": "Limewash White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#1f2224", "#3b4042", "#596063", "#7a8286", "#9ea5a8", "#c2c7c9", "#e4e7e8", "#ffffff"]
+      },
+      "stone-linen": {
+        "role": "neutral",
+        "displayName": "Stone Linen",
+        "canonical": "#efe9dc",
+        "tonalRamp": ["#231f18", "#3d362b", "#5c5243", "#7e725f", "#a39682", "#c7bcab", "#e2dacb", "#efe9dc"]
+      },
+      "sandstone-border": {
+        "role": "neutral",
+        "displayName": "Sandstone Border",
+        "canonical": "#e2dacb",
+        "tonalRamp": ["#221e16", "#3b3428", "#584f3f", "#7a6f5b", "#9f927d", "#c2b7a4", "#e2dacb", "#f7f3eb"]
+      },
+      "maritime-ink": {
+        "role": "neutral",
+        "displayName": "Maritime Ink",
+        "canonical": "#16242b",
+        "tonalRamp": ["#0b1317", "#16242b", "#243740", "#384f5a", "#52636b", "#7c8d94", "#b4c0c5", "#eef2f4"]
+      },
+      "coastal-slate": {
+        "role": "neutral",
+        "displayName": "Coastal Slate",
+        "canonical": "#52636b",
+        "tonalRamp": ["#11191d", "#222f36", "#37474f", "#52636b", "#6f818a", "#94a4ac", "#c2cdd2", "#eef2f4"]
+      },
+      "olive-bay-bg": {
+        "role": "semantic",
+        "displayName": "Olive Bay Surface",
+        "canonical": "#e7f6ee",
+        "tonalRamp": ["#082516", "#0d4226", "#12613a", "#268053", "#4ba377", "#81c4a2", "#b9dfc9", "#e7f6ee"]
+      },
+      "olive-bay-fg": {
+        "role": "semantic",
+        "displayName": "Olive Bay Ink",
+        "canonical": "#12613a",
+        "tonalRamp": ["#062114", "#0a3721", "#0d4a2c", "#12613a", "#288255", "#56a77e", "#99cfb3", "#e7f6ee"]
+      },
+      "olive-bay-deep": {
+        "role": "semantic",
+        "displayName": "Olive Bay Deep",
+        "canonical": "#0d4a2c",
+        "tonalRamp": ["#051e12", "#09331e", "#0d4a2c", "#12613a", "#2a8156", "#58a67f", "#9bceaf", "#e7f6ee"]
+      },
+      "olive-bay-border": {
+        "role": "semantic",
+        "displayName": "Olive Bay Border",
+        "canonical": "#b9dfc9",
+        "tonalRamp": ["#0a2517", "#123f28", "#1c5e3c", "#327f58", "#59a37d", "#89c5a6", "#b9dfc9", "#e7f6ee"]
+      },
+      "warm-clay-bg": {
+        "role": "semantic",
+        "displayName": "Warm Clay Surface",
+        "canonical": "#f3ece8",
+        "tonalRamp": ["#291812", "#47291f", "#663c2e", "#875343", "#aa7464", "#c99c8e", "#e3c8bf", "#f3ece8"]
+      },
+      "warm-clay-fg": {
+        "role": "semantic",
+        "displayName": "Warm Clay Ink",
+        "canonical": "#7a4635",
+        "tonalRamp": ["#26150f", "#42241b", "#5e3528", "#7a4635", "#9d6452", "#be8a79", "#dcc0b6", "#f3ece8"]
+      },
+      "warm-clay-border": {
+        "role": "semantic",
+        "displayName": "Warm Clay Border",
+        "canonical": "#d6b9ae",
+        "tonalRamp": ["#291913", "#472c22", "#674336", "#885f50", "#ab8375", "#c5a194", "#d6b9ae", "#f3ece8"]
+      },
+      "sun-ochre-bg": {
+        "role": "semantic",
+        "displayName": "Sun Ochre Surface",
+        "canonical": "#fcf6e5",
+        "tonalRamp": ["#2b1e06", "#4b350b", "#7a5409", "#9b6e16", "#be8e33", "#dab265", "#ecd7a4", "#fcf6e5"]
+      },
+      "sun-ochre-fg": {
+        "role": "semantic",
+        "displayName": "Sun Ochre Ink",
+        "canonical": "#7a5409",
+        "tonalRamp": ["#261903", "#442e06", "#5e4007", "#7a5409", "#9f721a", "#c49740", "#e2c484", "#fcf6e5"]
+      },
+      "sun-ochre-border": {
+        "role": "semantic",
+        "displayName": "Sun Ochre Border",
+        "canonical": "#ecd7a4",
+        "tonalRamp": ["#2b1f09", "#4a3610", "#6c5019", "#906f2b", "#b5934b", "#d3b576", "#ecd7a4", "#fcf6e5"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display (Customer Showcase)",
+        "purpose": "Yalnızca Müşteri Vitrini üst marka ve karşılama başlıkları içindir; personel panosunda ve düğmelerde kullanılmaz."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Bölüm başlıkları (Müsait Masanızı Seçin, açılır çekmece ve QR başlıkları)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Masa kartı adları, sipariş kartı masa başlığı ve alt sepet CTA metni."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Menü ürün adları, açıklamalar, sipariş kalemleri ve form etiketleri."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Kategori başlıkları, filtre hapları, durum rozetleri ve yardım metinleri."
+      },
+      "numeric": {
+        "displayName": "Numeric (Tabular)",
+        "purpose": "Fiyatlar, 4 haneli masa katılma kodları, aktif süre sayaçları ve sepet adetleri (tabular-nums)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "surface-flat",
+        "value": "none",
+        "purpose": "Masa kartları, menü satırları ve personel sipariş biletleri güneşte 1px kumtaşı kenarlıkla ayrılır."
+      },
+      {
+        "name": "sheet-lift",
+        "value": "0 10px 15px -3px rgba(22, 36, 43, 0.12), 0 4px 6px -4px rgba(22, 36, 43, 0.08)",
+        "purpose": "Yalnızca karartma perdesi üzerinde açılan alt çekmece ve onay pencereleri."
+      },
+      {
+        "name": "modal-scrim",
+        "value": "rgba(0, 0, 0, 0.45)",
+        "purpose": "Alttan açılan sayfa ve diyalogların arkasındaki odak perdesi."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "Sekme, filtre hapı ve buton renk geçişleri için keskin kıyı tepkisi."
+      },
+      {
+        "name": "duration-tap",
+        "value": "150ms",
+        "purpose": "Dokunma ve durum değişimi geri bildirimi."
+      },
+      {
+        "name": "duration-sheet",
+        "value": "220ms",
+        "purpose": "Alt çekmece ve sepet açılış süresi."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0ms",
+        "purpose": "prefers-reduced-motion tercihinde anlık durum geçişi."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button (Aegean)",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Masa açma, giriş ve mutfak hazırlık onayı için birincil Ege mavisi eylem düğmesi.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Bu Masaya Otur</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; border: none; border-radius: 12px; background: var(--accent-aegean, #0e5a6b); color: #ffffff; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), transform 100ms ease; } .ds-btn-primary:hover { background: var(--accent-aegean-dark, #09414e); } .ds-btn-primary:active { transform: scale(0.99); } .ds-btn-primary:focus-visible { outline: 2px solid #0e5a6b; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }"
+    },
+    {
+      "name": "Cart Conversion CTA (Terracotta)",
+      "kind": "button",
+      "refersTo": "button-cta",
+      "description": "Müşteri alt başparmak kuşağına sabitlenen yüksek kontrastlı pişmiş toprak sepet onay çubuğu.",
+      "html": "<button type=\"button\" class=\"ds-btn-cta\"><span class=\"ds-btn-cta-left\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z\"/><path d=\"M3 6h18\"/><path d=\"M16 10a4 4 0 0 1-8 0\"/></svg><span>Sepeti Onayla (3 ürün)</span></span><span class=\"ds-btn-cta-price\">640,00 TL</span></button>",
+      "css": ".ds-btn-cta { display: flex; width: 100%; align-items: center; justify-content: space-between; min-height: 52px; padding: 14px 16px; border: none; border-radius: 16px; background: var(--accent-terracotta, #c75b39); color: #ffffff; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; cursor: pointer; transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), transform 100ms ease; } .ds-btn-cta-left { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; } .ds-btn-cta-price { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-btn-cta:hover { background: #ad4c2d; } .ds-btn-cta:active { transform: scale(0.99); } .ds-btn-cta:focus-visible { outline: 2px solid #0e5a6b; outline-offset: 2px; } .ds-btn-cta:disabled { opacity: 0.6; cursor: not-allowed; }"
+    },
+    {
+      "name": "Staff Deliver Action (Olive Bay)",
+      "kind": "button",
+      "refersTo": "button-deliver",
+      "description": "Garson ve yönetici adisyon kartlarında siparişi teslim edilmiş sayan zeytin yeşili onay düğmesi.",
+      "html": "<button type=\"button\" class=\"ds-btn-deliver\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg><span>Teslim Edildi</span></button>",
+      "css": ".ds-btn-deliver { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 14px; border: none; border-radius: 12px; background: var(--status-available-fg, #12613a); color: #ffffff; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1); } .ds-btn-deliver:hover { background: #0d4a2c; } .ds-btn-deliver:active { background: #093821; } .ds-btn-deliver:focus-visible { outline: 2px solid #0e5a6b; outline-offset: 2px; } .ds-btn-deliver:disabled { opacity: 0.6; cursor: not-allowed; }"
+    },
+    {
+      "name": "Zone & Category Filter Chips",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Plaj bölgesi, menü kategorisi ve personel sipariş durumu için tek satır yatay filtre hapları.",
+      "html": "<div class=\"ds-chip-row\" role=\"tablist\"><button type=\"button\" role=\"tab\" aria-selected=\"true\" class=\"ds-chip ds-chip-active\">Tümü</button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-chip\">Plaj / Şezlong (6)</button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-chip\">Teras (4)</button></div>",
+      "css": ".ds-chip-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; } .ds-chip { flex-shrink: 0; min-height: 44px; padding: 8px 14px; border: 1px solid var(--border-subtle, #e2dacb); border-radius: 9999px; background: #ffffff; color: var(--text-ink, #16242b); font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; } .ds-chip:hover { background: var(--bg-surface-muted, #efe9dc); } .ds-chip-active { border-color: var(--accent-aegean, #0e5a6b); background: var(--accent-aegean, #0e5a6b); color: #ffffff; } .ds-chip-active:hover { background: var(--accent-aegean-dark, #09414e); } .ds-chip:focus-visible { outline: 2px solid #0e5a6b; outline-offset: 2px; }"
+    },
+    {
+      "name": "Table & Order Status Badges",
+      "kind": "chip",
+      "refersTo": "badge-available",
+      "description": "Güneş altında net renk ve ikon eşleştirmesi sunan masa ve sipariş durum hapları.",
+      "html": "<div class=\"ds-badge-group\"><span class=\"ds-badge ds-badge-available\">Müsait</span><span class=\"ds-badge ds-badge-occupied\">Dolu</span><span class=\"ds-badge ds-badge-new\">Yeni</span><span class=\"ds-badge ds-badge-prep\">Hazırlanıyor</span></div>",
+      "css": ".ds-badge-group { display: flex; flex-wrap: wrap; gap: 8px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; } .ds-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 9999px; font-size: 12px; font-weight: 600; border: 1px solid transparent; } .ds-badge-available { background: #e7f6ee; color: #12613a; border-color: #b9dfc9; } .ds-badge-occupied { background: #f3ece8; color: #7a4635; border-color: #d6b9ae; } .ds-badge-new { background: #fdf1ed; color: #9b3519; border-color: #f0c7b9; } .ds-badge-prep { background: #fcf6e5; color: #7a5409; border-color: #ecd7a4; }"
+    },
+    {
+      "name": "4-Digit Join Code Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Arkadaşların mevcut masaya katılması için geniş aralıklı sayısal 4 haneli kod alanı.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-code\" class=\"ds-field-label\">4 Haneli Masa Kodu</label><input id=\"ds-code\" type=\"text\" inputmode=\"numeric\" maxlength=\"4\" placeholder=\"4829\" class=\"ds-code-input\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; } .ds-field-label { font-size: 14px; font-weight: 600; color: var(--text-ink, #16242b); } .ds-code-input { width: 100%; min-height: 52px; box-sizing: border-box; padding: 12px 16px; border: 1px solid var(--border-subtle, #e2dacb); border-radius: 12px; background: #ffffff; color: var(--text-ink, #16242b); font-size: 24px; font-weight: 700; text-align: center; letter-spacing: 0.4em; font-variant-numeric: tabular-nums; transition: border-color 150ms ease; } .ds-code-input::placeholder { color: #9aa8af; } .ds-code-input:hover { border-color: #bbaea0; } .ds-code-input:focus { border-color: var(--accent-aegean, #0e5a6b); outline: 2px solid #0e5a6b; outline-offset: 2px; } .ds-code-input:disabled { background: #efe9dc; opacity: 0.65; }"
+    },
+    {
+      "name": "Customer Menu Item Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Sol tarafta net ürün/fiyat bilgisi, sağ başparmak kenarında ise kolay dokunulur Ekle düğmesi sunan menü satırı.",
+      "html": "<article class=\"ds-menu-card\"><div class=\"ds-menu-info\"><h3 class=\"ds-menu-title\">Ayvalık Tostu &amp; Zeytin</h3><p class=\"ds-menu-desc\">Ekşi maya ekmeğinde kaşar, sucuk ve kırma yeşil zeytin</p><p class=\"ds-menu-price\">240,00 TL</p></div><button type=\"button\" class=\"ds-menu-add\">+ Ekle</button></article>",
+      "css": ".ds-menu-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border: 1px solid var(--border-subtle, #e2dacb); border-radius: 12px; background: #ffffff; font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; } .ds-menu-info { min-width: 0; flex: 1; } .ds-menu-title { margin: 0; font-size: 14px; font-weight: 600; color: var(--text-ink, #16242b); } .ds-menu-desc { margin: 4px 0 0; font-size: 12px; line-height: 1.45; color: var(--text-muted, #52636b); } .ds-menu-price { margin: 8px 0 0; font-size: 14px; font-weight: 700; color: var(--accent-aegean, #0e5a6b); font-variant-numeric: tabular-nums; } .ds-menu-add { flex-shrink: 0; min-height: 44px; min-width: 76px; padding: 8px 14px; border: 1px solid var(--accent-aegean, #0e5a6b); border-radius: 12px; background: #ffffff; color: var(--accent-aegean, #0e5a6b); font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-menu-add:hover { background: var(--accent-aegean, #0e5a6b); color: #ffffff; } .ds-menu-add:active { background: #09414e; color: #ffffff; } .ds-menu-add:focus-visible { outline: 2px solid #0e5a6b; outline-offset: 2px; }"
+    },
+    {
+      "name": "Calm Staff Order Ticket",
+      "kind": "custom",
+      "refersTo": "card-surface",
+      "description": "Mutfak ve garson için süssüz, yüksek okunabilirlikli ve tek dokunuşta durum değiştiren adisyon kartı.",
+      "html": "<article class=\"ds-ticket\"><header class=\"ds-ticket-head\"><div><h3 class=\"ds-ticket-table\">Şezlong 04</h3><p class=\"ds-ticket-time\">14:22 · 3 dk önce</p></div><span class=\"ds-ticket-status\">Yeni</span></header><ul class=\"ds-ticket-items\"><li><strong>2×</strong> Ev Yapımı Limonata <span>180,00 TL</span></li><li><strong>1×</strong> Çıtır Kalamar <span>420,00 TL</span></li></ul><p class=\"ds-ticket-note\">Müşteri Notu: Limonata az buzlu olsun</p><footer class=\"ds-ticket-foot\"><strong class=\"ds-ticket-total\">600,00 TL</strong><button type=\"button\" class=\"ds-ticket-action\">Hazırlanıyor</button></footer></article>",
+      "css": ".ds-ticket { display: flex; flex-direction: column; gap: 12px; padding: 16px; border: 1px solid var(--border-subtle, #e2dacb); border-radius: 16px; background: #ffffff; color: var(--text-ink, #16242b); font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; } .ds-ticket-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; } .ds-ticket-table { margin: 0; font-size: 16px; font-weight: 700; } .ds-ticket-time { margin: 2px 0 0; font-size: 12px; color: var(--text-muted, #52636b); font-variant-numeric: tabular-nums; } .ds-ticket-status { padding: 3px 10px; border: 1px solid #f0c7b9; border-radius: 9999px; background: #fdf1ed; color: #9b3519; font-size: 12px; font-weight: 600; } .ds-ticket-items { list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid #e2dacb; display: flex; flex-direction: column; gap: 6px; font-size: 14px; } .ds-ticket-items li { display: flex; justify-content: space-between; gap: 8px; } .ds-ticket-items span { font-size: 12px; color: #52636b; font-variant-numeric: tabular-nums; } .ds-ticket-note { margin: 0; padding: 8px 12px; border: 1px solid #ecd7a4; border-radius: 8px; background: #fcf6e5; color: #7a5409; font-size: 12px; font-weight: 500; } .ds-ticket-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid #e2dacb; } .ds-ticket-total { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-ticket-action { min-height: 44px; padding: 8px 14px; border: none; border-radius: 12px; background: #0e5a6b; color: #ffffff; font-size: 12px; font-weight: 600; cursor: pointer; } .ds-ticket-action:hover { background: #09414e; } .ds-ticket-action:focus-visible { outline: 2px solid #0e5a6b; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Güneşli Kıyı Vitrini & Sakin Servis Panosu",
+    "overview": "AyaYogi Beach tasarım sistemi, Çeşme kıyısında parlak öğle güneşi altında, güneş gözlüğü takılıyken ve çoğunlukla tek elle tutulan mobil telefonlarda sorunsuz çalışmak üzere kurgulanmıştır. Zemin ve yüzeyler yapay parlama yaratmayan sıcak Alaçatı kumundan (`#f7f3eb`), kireç badanası beyazından (`#ffffff`) ve derin Ege lacivert-turkuazından (`#0e5a6b`) beslenir; düşük kontrastlı gri sisler veya ince gölgeler yerine keskin kireçtaşı sınır çizgileri ve koyu deniz mürekkebi (`#16242b`) kullanılır.\n\nSistem aynı doğal kıyı paletini paylaşan, ancak amacı birbirinden kesin biçimde ayrılan iki yüzeye bölünür. Müşteri Vitrini (`/` ve `/masa`), ziyaretçiyi sıcak bir Ege ağırlamasıyla karşılayan, başparmağın doğal yayına yaslanan alttan çekmeceler ve sabit alt sepet çubuğu sunan marka odaklı bir vitrindir; başlık katmanında sıcak editoryal serif dokunuş taşır. Yönetici, Garson ve Mutfak ekranlarından oluşan Personel Operasyon Panosu (`/admin` ve `/admin/giris`) ise süssüz, sakin ve sıfır dikkat dağıtıcılı bir servis defteridir: tek bir yalın sans-serif aile, hizalanmış hane rakamları ve tek dokunuşta durum değiştiren net adisyon kartlarıyla işin önünden çekilir.\n\nKlasik yapay zeka şablonlarına özgü mor-eflatun gradyanlar, neon bulanıklık efektleri, soğuk karanlık mod yüzeyler ve arayüz kromu içinde yer alan emojiler kesin olarak reddedilir. Her ikon yalnızca ince çizgili `lucide-react` vektörlerinden oluşur; her renk gerçek Çeşme taş, keten, zeytin ve pişmiş toprak malzemelerinin dijital karşılığıdır.",
+    "keyCharacteristics": [
+      "Güneş altında yüksek okunabilirlik: Koyu deniz mürekkebi (`#16242b`) ve yüksek kontrastlı kireç yüzeyi (`#ffffff`) temel alınır.",
+      "Çift yüzey disiplini: Müşteri vitrini sıcak ve davetkâr, personel panosu (`Operate`) süssüz, sakin ve okunması kolaydır.",
+      "Başparmak ergonomisi: Müşterinin tüm kritik onay adımları (masa seçme, koda katılma, sepet onayı) alt başparmak kuşağına sabitlenir ve en az `44px` dokunma alanı hedeflenir.",
+      "Sıfır yapay zeka klişesi: Mor gradyanlar, soğuk karanlık tema, glassmorphic neon parlamalar ve arayüz emojileri kullanılmaz.",
+      "Düz ve kireç katmanlı derinlik: Güneşte kaybolan ince kart gölgeleri yerine `1px` sıcak kumtaşı kenarlıkları ve ton farkı uygulanır."
+    ],
+    "rules": [
+      {
+        "name": "The Direct-Sun Contrast Rule",
+        "section": "colors",
+        "body": "Ana metinlerde (`#16242b` üzerinde `#ffffff` veya `#f7f3eb`) ve birincil eylem düğmelerinde koyu mürekkep ile açık kireç arasında güçlü ayrım korunur; `#c75b39` pişmiş toprak rengi beyaz metin taşırken en az `14px` kalın (`font-weight: 700`) veya basılı durumda `#ad4c2d` tonunda uygulanır, `#52636b` ise asla kritik fiyat veya eylem etiketlerinde tek başına kullanılmaz."
+      },
+      {
+        "name": "The Terracotta Conversion Rule",
+        "section": "colors",
+        "body": "Pişmiş toprak (`#c75b39`) yalnızca müşterinin siparişi tamamladığı yüksek niyetli dönüşüm düğmelerinde ve masa boşaltma/ayrılma gibi geri dönüşü olmayan onaylarda kullanılır; gezinti, sekme seçimi ve masa açma her zaman Ege mavisine (`#0e5a6b`) aittir."
+      },
+      {
+        "name": "The Zero-AI-Slop Palette Rule",
+        "section": "colors",
+        "body": "Tüm yüzeyler gündüz kıyı pigmentlerine kilitlenir; arayüzde mor veya menekşe gradyanlar, koyu mod gece temaları, neon parlamalar veya çok renkli süsleme etiketleri yer almaz."
+      },
+      {
+        "name": "The Single-Voice Operations Rule",
+        "section": "typography",
+        "body": "Yönetici, Garson ve Mutfak panellerinde (`Operate` modu) serifsiz tek bir `Inter` sesi ve `tabular-nums` kuralı geçerlidir; mutfak veya garson ekranına hiçbir süslü serif başlık sokulmaz."
+      },
+      {
+        "name": "The Beach-Thumb Reach Rule",
+        "section": "layout",
+        "body": "Müşteri içeride rahatça aşağı kaydırarak gezinir, ancak masaya oturma, kod girme ve siparişi gönderme gibi her kesin karar eylemi mobilde doğrudan başparmağın eriştiği alt bölgeye sabitlenir."
+      },
+      {
+        "name": "The Sunlit Edge Rule",
+        "section": "elevation",
+        "body": "Gün ışığında kart sınırlarını ayırmak için asla belirsiz gri gölgelere bel bağlanmaz; her yüzey ayrımı en az `1px` kumtaşı kenarlık (`#e2dacb`) veya belirgin ton basamağıyla (`#f7f3eb` → `#ffffff` → `#efe9dc`) kurulur."
+      }
+    ],
+    "dos": [
+      "Do tüm ana metinlerde `#16242b` (Maritime Ink), arka planda `#f7f3eb` (Sunlit Sand) ve kartlarda `#ffffff` (Limewash White) kullanarak parlak plaj güneşinde yüksek kontrast sağla.",
+      "Do müşteri vitrinindeki tüm birincil onay ve sepet aksiyonlarını ekranın alt başparmak kuşağına sabitle ve dokunma hedeflerini en az `44px × 44px` (ana alt CTA için `52px`) tut.",
+      "Do fiyatlar, masa kodları, stok sayaçları ve geçen sipariş sürelerinde kaymayı önlemek için mutlaka `font-variant-numeric: tabular-nums` uygula.",
+      "Do Müşteri Vitrini'ndeki (`/` ve `/masa`) marka sıcaklığı ile Yönetici/Garson/Mutfak panosundaki (`/admin`) süssüz, sakin servis düzenini koru; personel ekranını tek aile `Inter` ile yalın bırak.",
+      "Do kart sınırlarını gölge yerine `1px solid #e2dacb` kumtaşı kenarlıkları ve net ton basamaklarıyla belirle; gölgeyi yalnız açılan alt çekmece ve modallara sakla.",
+      "Do ikon gerektiren her yerde yalnızca ince çizgili `lucide-react` ikonları ve `2px solid #0e5a6b` klavye odak halkası kullan."
+    ],
+    "donts": [
+      "Don't arayüzün hiçbir yerinde mor-eflatun gradyanlar, neon parlamalar, soğuk koyu/karanlık tema veya yapay zeka şablonlarına özgü cam bulanıklık efektleri kullanma.",
+      "Don't başlık, buton, durum rozeti veya kategori etiketlerinin içine emoji koyma; her durum yalnızca ikon ve net Türkçe metinle ifade edilir.",
+      "Don't personel operasyon ekranlarına (`/admin`, `/admin/giris`) dekoratif serif başlıklar, gereksiz animasyonlar veya dikkat dağıtan marka süslemeleri ekleme.",
+      "Don't müşterinin sipariş verme akışında kritik düğmeleri ekranın üst köşelerine taşıma veya mobilde `44px` altında dar dokunma hedefleri üretme.",
+      "Don't güneşte silinen ince gri gölgelere güvenerek kartları kenarlıksız bırakma veya ikincil `#52636b` rengini birincil fiyat/eylem metni yapma.",
+      "Don't bilgi iletmeyen dekoratif yükleme/geçiş koreografileri yazma; durum geçişleri `150–220ms` aralığında hızlı ve ölçülü kalmalıdır."
+    ]
+  }
+}
