@@ -1,17 +1,7 @@
-import {
-  ClipboardList,
-  LogOut,
-  QrCode,
-  ShieldCheck,
-  UtensilsCrossed,
-  Volume2,
-  VolumeX,
-} from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   canManageMenuAvailability,
-  STAFF_ROLE_LABELS,
   type MenuCategoryDto,
   type OrderDto,
   type StaffUserDto,
@@ -28,15 +18,13 @@ import {
 } from '../api/client';
 import { clearStaffToken, getStaffToken } from '../api/storage';
 import { RealtimeClient, type ConnectionState } from '../api/wsClient';
-import { ConnectionPill } from '../components/ConnectionPill';
+import { AdminLayout, type AdminView } from '../components/AdminLayout';
 import { StaffMenuTab } from '../components/StaffMenuTab';
 import { StaffOrdersTab } from '../components/StaffOrdersTab';
 import { StaffQrTab } from '../components/StaffQrTab';
 import { StaffTablesTab } from '../components/StaffTablesTab';
-import { ToastBanner, type ToastMessage } from '../components/ToastBanner';
+import type { ToastMessage } from '../components/ToastBanner';
 import { playOrderChime } from '../utils/time';
-
-type StaffTab = 'orders' | 'tables' | 'menu' | 'qr';
 
 export function StaffDashboardPage() {
   const navigate = useNavigate();
@@ -49,7 +37,9 @@ export function StaffDashboardPage() {
   const [loading, setLoading] = useState(true);
   const [wsState, setWsState] = useState<ConnectionState>('connecting');
 
-  const [activeTab, setActiveTab] = useState<StaffTab>('orders');
+  const [activeView, setActiveView] = useState<AdminView>('kds');
+  const [selectedTableId, setSelectedTableId] = useState<string | null>(null);
+  const [nowMs, setNowMs] = useState(() => Date.now());
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [updatingOrderId, setUpdatingOrderId] = useState<string | null>(null);
   const [releasingTableId, setReleasingTableId] = useState<string | null>(null);
@@ -85,6 +75,25 @@ export function StaffDashboardPage() {
       }
     }
   }, [token, handleUnauthorized]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setNowMs(Date.now());
+    }, 15_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!selectedTableId) {
+      return;
+    }
+    const stillOccupied = tables.some(
+      (t) => t.id === selectedTableId && t.status === 'occupied' && t.activeSession,
+    );
+    if (!stillOccupied) {
+      setSelectedTableId(null);
+    }
+  }, [tables, selectedTableId]);
 
   useEffect(() => {
     if (!token) {
@@ -215,6 +224,9 @@ export function StaffDashboardPage() {
     try {
       await releaseTable(token, tableId);
       await refreshDashboard();
+      if (selectedTableId === tableId) {
+        setSelectedTableId(null);
+      }
       showToast('success', 'Masa tekrar müsait durumuna çekildi.');
     } catch (err) {
       showToast(
@@ -260,152 +272,82 @@ export function StaffDashboardPage() {
 
   if (loading || !user) {
     return (
-      <div className="min-h-screen bg-[var(--bg-sand)] p-4">
-        <div className="mx-auto max-w-5xl space-y-4">
-          <div className="h-20 animate-pulse rounded-2xl bg-[var(--bg-surface-muted)]" />
-          <div className="h-48 animate-pulse rounded-2xl bg-[var(--bg-surface-muted)]" />
+      <div className="kds-shell min-h-screen w-full bg-[var(--kds-canvas)] p-4">
+        <div className="h-12 w-full animate-pulse rounded-[8px] border border-[var(--kds-border)] bg-[var(--kds-surface)]" />
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
+          <div className="h-72 animate-pulse rounded-[8px] border border-[var(--kds-border)] bg-[var(--kds-surface)]" />
+          <div className="h-72 animate-pulse rounded-[8px] border border-[var(--kds-border)] bg-[var(--kds-surface)]" />
         </div>
       </div>
     );
   }
 
   const isAdmin = canManageMenuAvailability(user.role);
-  const activeOrdersCount = orders.filter((o) => o.status !== 'delivered').length;
+  const pendingOrdersCount = orders.filter((o) => o.status !== 'delivered').length;
   const occupiedTablesCount = tables.filter((t) => t.status === 'occupied').length;
 
-  const tabs: Array<{ key: StaffTab; label: string; icon: typeof ClipboardList }> = [
-    {
-      key: 'orders',
-      label: `Siparişler (${activeOrdersCount})`,
-      icon: ClipboardList,
-    },
-    {
-      key: 'tables',
-      label: `Masalar (${occupiedTablesCount}/${tables.length})`,
-      icon: ShieldCheck,
-    },
-    ...(isAdmin
-      ? [
-          {
-            key: 'menu' as const,
-            label: 'Menü Stok',
-            icon: UtensilsCrossed,
-          },
-          {
-            key: 'qr' as const,
-            label: 'Mekan QR',
-            icon: QrCode,
-          },
-        ]
-      : []),
-  ];
-
   return (
-    <div className="min-h-screen bg-[var(--bg-sand)]">
-      <header className="no-print sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 backdrop-blur">
-        <div className="mx-auto max-w-5xl px-4 py-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-base font-bold text-[var(--text-ink)]">
-                  AyaYogi Personel Paneli
-                </h1>
-                <span className="rounded-full bg-[#edf6f8] px-2.5 py-0.5 text-xs font-bold text-[var(--accent-aegean)]">
-                  {STAFF_ROLE_LABELS[user.role]}
-                </span>
-              </div>
-              <p className="text-xs text-[var(--text-muted)]">
-                {user.displayName} (@{user.username})
-              </p>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <ConnectionPill state={wsState} />
-              <button
-                type="button"
-                onClick={() => setSoundEnabled((v) => !v)}
-                aria-label={
-                  soundEnabled
-                    ? 'Sipariş bildirim sesini kapat'
-                    : 'Sipariş bildirim sesini aç'
-                }
-                title={soundEnabled ? 'Ses açık' : 'Ses kapalı'}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-sand)] text-[var(--text-ink)] hover:bg-[var(--bg-surface-muted)]"
-              >
-                {soundEnabled ? (
-                  <Volume2 className="h-4 w-4 text-[var(--accent-aegean)]" />
-                ) : (
-                  <VolumeX className="h-4 w-4 text-[var(--text-muted)]" />
-                )}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  clearStaffToken();
-                  navigate('/admin/giris', { replace: true });
-                }}
-                className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-sand)] px-3 py-1 text-xs font-semibold text-[var(--text-ink)] hover:bg-[var(--bg-surface-muted)]"
-              >
-                <LogOut className="h-3.5 w-3.5" />
-                Çıkış
-              </button>
-            </div>
-          </div>
-
-          <nav
-            aria-label="Personel paneli sekmeleri"
-            className="mt-3 flex gap-2 overflow-x-auto pb-1"
+    <AdminLayout
+      user={user}
+      wsState={wsState}
+      occupiedTablesCount={occupiedTablesCount}
+      totalTablesCount={tables.length}
+      pendingOrdersCount={pendingOrdersCount}
+      activeView={activeView}
+      isAdmin={isAdmin}
+      onChangeView={setActiveView}
+      soundEnabled={soundEnabled}
+      onToggleSound={() => setSoundEnabled((v) => !v)}
+      onLogout={() => {
+        clearStaffToken();
+        navigate('/admin/giris', { replace: true });
+      }}
+      toast={toast}
+      onDismissToast={() => setToast(null)}
+      lockViewportHeight={activeView === 'kds'}
+    >
+      {activeView === 'kds' ? (
+        <div className="grid min-h-0 w-full flex-1 grid-cols-1 lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[380px_minmax(0,1fr)]">
+          <section
+            aria-label="Masa kontrol şeridi"
+            className="min-h-0 border-b border-[var(--kds-border)] lg:border-b-0 lg:border-r"
           >
-            {tabs.map((tab) => {
-              const Icon = tab.icon;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  onClick={() => setActiveTab(tab.key)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors ${
-                    activeTab === tab.key
-                      ? 'bg-[var(--accent-aegean)] text-white'
-                      : 'bg-[var(--bg-sand)] text-[var(--text-ink)] hover:bg-[var(--bg-surface-muted)]'
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5" />
-                  {tab.label}
-                </button>
-              );
-            })}
-          </nav>
+            <StaffTablesTab
+              tables={tables}
+              orders={orders}
+              role={user.role}
+              nowMs={nowMs}
+              selectedTableId={selectedTableId}
+              onSelectTable={setSelectedTableId}
+              releasingTableId={releasingTableId}
+              onReleaseTable={handleReleaseTable}
+            />
+          </section>
+
+          <section aria-label="Sipariş fişleri" className="min-h-0">
+            <StaffOrdersTab
+              orders={orders}
+              role={user.role}
+              nowMs={nowMs}
+              highlightedTableId={selectedTableId}
+              updatingOrderId={updatingOrderId}
+              onUpdateStatus={handleUpdateOrderStatus}
+            />
+          </section>
         </div>
-      </header>
-
-      <main className="mx-auto max-w-5xl px-4 py-5">
-        <ToastBanner toast={toast} onDismiss={() => setToast(null)} />
-
-        {activeTab === 'orders' ? (
-          <StaffOrdersTab
-            orders={orders}
-            role={user.role}
-            updatingOrderId={updatingOrderId}
-            onUpdateStatus={handleUpdateOrderStatus}
-          />
-        ) : activeTab === 'tables' ? (
-          <StaffTablesTab
-            tables={tables}
-            orders={orders}
-            role={user.role}
-            releasingTableId={releasingTableId}
-            onReleaseTable={handleReleaseTable}
-          />
-        ) : activeTab === 'menu' && isAdmin ? (
+      ) : activeView === 'menu' && isAdmin ? (
+        <div className="w-full flex-1 overflow-y-auto p-4">
           <StaffMenuTab
             categories={categories}
             updatingItemId={updatingItemId}
             onToggleAvailability={handleToggleMenuAvailability}
           />
-        ) : activeTab === 'qr' && isAdmin ? (
+        </div>
+      ) : activeView === 'qr' && isAdmin ? (
+        <div className="w-full flex-1 overflow-y-auto p-4">
           <StaffQrTab />
-        ) : null}
-      </main>
-    </div>
+        </div>
+      ) : null}
+    </AdminLayout>
   );
 }

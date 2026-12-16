@@ -8,13 +8,21 @@ export function formatTimeTR(iso: string): string {
   return `${hours}:${minutes}`;
 }
 
+export function getElapsedMinutes(iso: string, nowMs = Date.now()): number {
+  const openedMs = new Date(iso).getTime();
+  if (Number.isNaN(openedMs)) {
+    return 0;
+  }
+  return Math.max(0, Math.floor((nowMs - openedMs) / 60_000));
+}
+
 export function formatElapsedTR(iso: string, nowMs = Date.now()): string {
   const openedMs = new Date(iso).getTime();
   if (Number.isNaN(openedMs)) {
     return 'Yeni';
   }
 
-  const diffMin = Math.max(0, Math.floor((nowMs - openedMs) / 60_000));
+  const diffMin = getElapsedMinutes(iso, nowMs);
   if (diffMin < 1) {
     return 'Az önce';
   }
@@ -24,6 +32,24 @@ export function formatElapsedTR(iso: string, nowMs = Date.now()): string {
   const hours = Math.floor(diffMin / 60);
   const mins = diffMin % 60;
   return mins > 0 ? `${hours} sa ${mins} dk` : `${hours} sa`;
+}
+
+export function formatElapsedAgoTR(iso: string, nowMs = Date.now()): string {
+  const openedMs = new Date(iso).getTime();
+  if (Number.isNaN(openedMs)) {
+    return 'Az önce';
+  }
+
+  const diffMin = getElapsedMinutes(iso, nowMs);
+  if (diffMin < 1) {
+    return 'Az önce';
+  }
+  if (diffMin < 60) {
+    return `${diffMin} dk önce`;
+  }
+  const hours = Math.floor(diffMin / 60);
+  const mins = diffMin % 60;
+  return mins > 0 ? `${hours} sa ${mins} dk önce` : `${hours} sa önce`;
 }
 
 export function playOrderChime(): void {

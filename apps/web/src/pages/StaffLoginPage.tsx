@@ -51,36 +51,31 @@ export function StaffLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-[var(--bg-sand)] px-4 py-8">
-      <div className="mx-auto w-full max-w-md space-y-4">
+    <div className="kds-shell flex min-h-screen w-full flex-col justify-center bg-[var(--kds-canvas)] px-4 py-8 text-[var(--kds-text)]">
+      <div className="mx-auto w-full max-w-md space-y-3">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent-aegean)] hover:underline"
+          className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--kds-text-muted)] transition-colors hover:text-[var(--kds-text)]"
         >
-          <ArrowLeft className="h-4 w-4" />
-          Müşteri Ekranına Dön
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>Müşteri Ekranına Dön</span>
         </Link>
 
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+        <div className="rounded-[10px] border border-[var(--kds-border)] bg-[var(--kds-surface)] p-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--accent-aegean)] text-white">
-              <ShieldCheck className="h-5 w-5" />
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-[var(--kds-border-strong)] bg-[var(--kds-surface-muted)] text-[var(--kds-focus)]">
+              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
             </div>
-            <div>
-              <h1 className="text-lg font-bold text-[var(--text-ink)]">
-                AyaYogi Personel Girişi
-              </h1>
-              <p className="text-xs text-[var(--text-muted)]">
-                Yönetici, Garson ve Mutfak Ekranı
-              </p>
-            </div>
+            <h1 className="text-lg font-bold leading-snug text-[var(--kds-text)]">
+              AyaYogi Operasyon Girişi
+            </h1>
           </div>
 
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             <div>
               <label
                 htmlFor="staff-username"
-                className="block text-sm font-semibold text-[var(--text-ink)]"
+                className="block text-xs font-semibold uppercase tracking-[0.04em] text-[var(--kds-text-muted)]"
               >
                 Kullanıcı Adı
               </label>
@@ -92,14 +87,14 @@ export function StaffLoginPage() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="Örn: yonetici"
-                className="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sand)] px-3.5 py-2.5 text-sm text-[var(--text-ink)] focus:border-[var(--accent-aegean)] focus:outline-none"
+                className="mt-1.5 min-h-[48px] w-full rounded-[8px] border border-[var(--kds-border)] bg-[var(--kds-surface-muted)] px-3.5 text-[16px] text-[var(--kds-text)] transition-colors placeholder:text-[var(--kds-text-dim)] focus:border-[var(--kds-focus)] focus:outline-none sm:text-sm"
               />
             </div>
 
             <div>
               <label
                 htmlFor="staff-password"
-                className="block text-sm font-semibold text-[var(--text-ink)]"
+                className="block text-xs font-semibold uppercase tracking-[0.04em] text-[var(--kds-text-muted)]"
               >
                 Şifre
               </label>
@@ -111,14 +106,14 @@ export function StaffLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••"
-                className="mt-1.5 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sand)] px-3.5 py-2.5 text-sm text-[var(--text-ink)] focus:border-[var(--accent-aegean)] focus:outline-none"
+                className="mt-1.5 min-h-[48px] w-full rounded-[8px] border border-[var(--kds-border)] bg-[var(--kds-surface-muted)] px-3.5 text-[16px] text-[var(--kds-text)] transition-colors placeholder:text-[var(--kds-text-dim)] focus:border-[var(--kds-focus)] focus:outline-none sm:text-sm"
               />
             </div>
 
             {error ? (
               <p
                 role="alert"
-                className="rounded-lg border border-[#ebc5ba] bg-[#fdf1ed] px-3 py-2 text-sm font-medium text-[#8c2f16]"
+                className="rounded-[8px] border border-[var(--kds-new-border)] bg-[var(--kds-new-bg)] px-3.5 py-2.5 text-sm font-medium text-[var(--kds-new-text)]"
               >
                 {error}
               </p>
@@ -127,16 +122,16 @@ export function StaffLoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-xl bg-[var(--accent-aegean)] px-4 py-3 text-sm font-bold text-white hover:bg-[var(--accent-aegean-dark)] disabled:opacity-60"
+              className="min-h-[48px] w-full rounded-[8px] bg-[var(--kds-action-prep)] px-4 text-sm font-bold text-white transition-colors duration-150 hover:bg-[var(--kds-action-prep-hover)] disabled:opacity-60"
             >
               {submitting ? 'Giriş yapılıyor...' : 'Giriş Yap'}
             </button>
           </form>
 
-          <div className="mt-6 border-t border-[var(--border-subtle)] pt-4">
-            <p className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-muted)]">
-              <KeyRound className="h-3.5 w-3.5" />
-              MVP Test Hesapları (Tek tıkla doldur)
+          <div className="mt-6 border-t border-[var(--kds-border)] pt-4">
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-[var(--kds-text-muted)]">
+              <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Test Hesapları</span>
             </p>
             <div className="mt-2.5 grid grid-cols-3 gap-2">
               {DEMO_ACCOUNTS.map((acc) => (
@@ -148,7 +143,7 @@ export function StaffLoginPage() {
                     setPassword(acc.password);
                     setError(null);
                   }}
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-sand)] px-2.5 py-2 text-center text-xs font-semibold text-[var(--text-ink)] hover:bg-[var(--bg-surface-muted)]"
+                  className="min-h-[44px] rounded-[8px] border border-[var(--kds-border)] bg-[var(--kds-surface-muted)] px-2.5 text-center text-xs font-semibold text-[var(--kds-text)] transition-colors hover:border-[var(--kds-border-strong)] hover:bg-[var(--kds-surface-hover)]"
                 >
                   {acc.label}
                 </button>

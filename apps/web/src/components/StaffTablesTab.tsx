@@ -1,9 +1,8 @@
-import { Clock, KeyRound, RotateCcw } from 'lucide-react';
+import { RotateCcw, X } from 'lucide-react';
 import { useState } from 'react';
 import {
   canReleaseTable,
   formatKurus,
-  TABLE_ZONE_LABELS,
   TABLE_ZONES,
   type OrderDto,
   type StaffRole,
@@ -11,15 +10,22 @@ import {
   type TableZone,
 } from '@ayayogi/shared';
 import { formatElapsedTR } from '../utils/time';
-import { Modal } from './Modal';
-import { TableStatusBadge } from './StatusBadge';
 
 type ZoneFilter = 'all' | TableZone;
+
+const COMPACT_ZONE_LABELS: Record<TableZone, string> = {
+  beach: 'Plaj',
+  restaurant: 'Restoran',
+  terrace: 'Teras',
+};
 
 interface StaffTablesTabProps {
   tables: TableStaffView[];
   orders: OrderDto[];
   role: StaffRole;
+  nowMs: number;
+  selectedTableId: string | null;
+  onSelectTable: (tableId: string | null) => void;
   releasingTableId: string | null;
   onReleaseTable: (tableId: string) => Promise<void>;
 }
@@ -28,185 +34,217 @@ export function StaffTablesTab({
   tables,
   orders,
   role,
+  nowMs,
+  selectedTableId,
+  onSelectTable,
   releasingTableId,
   onReleaseTable,
 }: StaffTablesTabProps) {
   const [zoneFilter, setZoneFilter] = useState<ZoneFilter>('all');
-  const [confirmTable, setConfirmTable] = useState<TableStaffView | null>(null);
 
   const allowRelease = canReleaseTable(role);
-  const filtered =
+  const filteredTables =
     zoneFilter === 'all' ? tables : tables.filter((t) => t.zone === zoneFilter);
+  const occupiedCount = tables.filter((t) => t.status === 'occupied').length;
+
+  const selectedTable =
+    tables.find(
+      (t) => t.id === selectedTableId && t.status === 'occupied' && t.activeSession,
+    ) ?? null;
+
+  const selectedSessionOrders = selectedTable?.activeSession
+    ? orders.filter((o) => o.sessionId === selectedTable.activeSession!.id)
+    : [];
 
   return (
-    <div className="space-y-4">
-      <div
-        role="tablist"
-        aria-label="Masa bölge filtreleri"
-        className="flex gap-2 overflow-x-auto pb-1"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={zoneFilter === 'all'}
-          onClick={() => setZoneFilter('all')}
-          className={`shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold ${
-            zoneFilter === 'all'
-              ? 'border-[var(--accent-aegean)] bg-[var(--accent-aegean)] text-white'
-              : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-ink)]'
-          }`}
+    <div className="flex h-full min-h-0 flex-col bg-[var(--kds-rail)]">
+      <div className="shrink-0 border-b border-[var(--kds-border)] px-3 py-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--kds-text-muted)]">
+            Masa Kontrol
+          </h2>
+          <span className="text-xs font-semibold text-[var(--kds-text-muted)] tabular-nums">
+            <strong className="text-[var(--kds-text)]">{occupiedCount}</strong> dolu /{' '}
+            {tables.length}
+          </span>
+        </div>
+
+        <div
+          role="tablist"
+          aria-label="Masa bölge filtreleri"
+          className="no-scrollbar mt-2 flex gap-1 overflow-x-auto"
         >
-          Tümü ({tables.filter((t) => t.status === 'occupied').length} Dolu)
-        </button>
-        {TABLE_ZONES.map((zone) => (
           <button
-            key={zone}
             type="button"
             role="tab"
-            aria-selected={zoneFilter === zone}
-            onClick={() => setZoneFilter(zone)}
-            className={`shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold ${
-              zoneFilter === zone
-                ? 'border-[var(--accent-aegean)] bg-[var(--accent-aegean)] text-white'
-                : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-ink)]'
+            aria-selected={zoneFilter === 'all'}
+            onClick={() => setZoneFilter('all')}
+            className={`min-h-[34px] shrink-0 rounded-[6px] border px-2.5 text-xs font-semibold transition-colors duration-150 ${
+              zoneFilter === 'all'
+                ? 'border-[var(--kds-border-strong)] bg-[var(--kds-surface-hover)] text-[var(--kds-text)]'
+                : 'border-transparent bg-transparent text-[var(--kds-text-muted)] hover:bg-[var(--kds-surface)] hover:text-[var(--kds-text)]'
             }`}
           >
-            {TABLE_ZONE_LABELS[zone]}
+            Tümü
           </button>
-        ))}
+          {TABLE_ZONES.map((zone) => {
+            const selected = zoneFilter === zone;
+            return (
+              <button
+                key={zone}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setZoneFilter(zone)}
+                className={`min-h-[34px] shrink-0 rounded-[6px] border px-2.5 text-xs font-semibold transition-colors duration-150 ${
+                  selected
+                    ? 'border-[var(--kds-border-strong)] bg-[var(--kds-surface-hover)] text-[var(--kds-text)]'
+                    : 'border-transparent bg-transparent text-[var(--kds-text-muted)] hover:bg-[var(--kds-surface)] hover:text-[var(--kds-text)]'
+                }`}
+              >
+                {COMPACT_ZONE_LABELS[zone]}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((table) => {
-          const tableOrders = table.activeSession
-            ? orders.filter((o) => o.sessionId === table.activeSession!.id)
-            : [];
+      <div className="min-h-0 flex-1 overflow-y-auto p-3">
+        <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-2 xl:grid-cols-3">
+          {filteredTables.map((table) => {
+            const isOccupied = table.status === 'occupied' && table.activeSession;
+            const isSelected = selectedTable?.id === table.id;
 
-          return (
-            <article
-              key={table.id}
-              className={`flex flex-col justify-between rounded-2xl border p-4 ${
-                table.status === 'occupied'
-                  ? 'border-[#d6b9ae] bg-[var(--bg-surface)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)]/75'
-              }`}
-            >
-              <div>
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 className="text-base font-bold text-[var(--text-ink)]">
-                      {table.name}
-                    </h3>
-                    <p className="text-xs text-[var(--text-muted)]">
-                      {TABLE_ZONE_LABELS[table.zone]} · {table.capacity} kişilik
-                    </p>
-                  </div>
-                  <TableStatusBadge status={table.status} />
-                </div>
-
-                {table.activeSession ? (
-                  <div className="mt-3 space-y-2 rounded-xl bg-[var(--bg-sand)] p-3 text-xs">
-                    <div className="flex items-center justify-between text-[var(--text-muted)]">
-                      <span className="inline-flex items-center gap-1">
-                        <Clock className="h-3.5 w-3.5" />
-                        Oturuş: {formatElapsedTR(table.activeSession.openedAt)}
-                      </span>
-                      <span className="inline-flex items-center gap-1 font-bold text-[var(--text-ink)] tabular-nums">
-                        <KeyRound className="h-3.5 w-3.5 text-[var(--accent-aegean)]" />
-                        Kod: {table.activeSession.joinCode}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center justify-between border-t border-[var(--border-subtle)] pt-2">
-                      <span className="text-[var(--text-muted)]">
-                        {table.activeSession.orderCount === 0
-                          ? 'Henüz sipariş yok'
-                          : `${table.activeSession.orderCount} sipariş`}
-                      </span>
-                      <span className="text-sm font-bold text-[var(--text-ink)] tabular-nums">
-                        {formatKurus(table.activeSession.totalKurus)}
-                      </span>
-                    </div>
-
-                    {tableOrders.length > 0 ? (
-                      <ul className="space-y-1 border-t border-[var(--border-subtle)] pt-2 text-[11px] text-[var(--text-muted)]">
-                        {tableOrders.slice(0, 3).map((ord) => (
-                          <li key={ord.id} className="truncate">
-                            •{' '}
-                            {ord.items
-                              .map((it) => `${it.quantity}× ${it.name}`)
-                              .join(', ')}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </div>
-                ) : (
-                  <p className="mt-3 text-xs text-[var(--text-muted)]">
-                    Müşteri seçimi için hazır.
-                  </p>
-                )}
-              </div>
-
-              {table.status === 'occupied' && allowRelease ? (
-                <button
-                  type="button"
-                  disabled={releasingTableId === table.id}
-                  onClick={() => setConfirmTable(table)}
-                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--accent-terracotta)] bg-white px-3 py-2 text-xs font-semibold text-[var(--accent-terracotta)] hover:bg-[#fdf1ed] disabled:opacity-50"
+            if (!isOccupied) {
+              return (
+                <div
+                  key={table.id}
+                  className="rounded-[8px] border border-[var(--kds-border)] bg-[var(--kds-surface-muted)] px-2.5 py-2 text-left text-[var(--kds-text-dim)]"
                 >
-                  <RotateCcw className="h-3.5 w-3.5" />
-                  Masayı Müsait Yap
-                </button>
-              ) : null}
-            </article>
-          );
-        })}
+                  <div className="truncate text-xs font-medium">{table.name}</div>
+                  <div className="mt-0.5 text-[10px] font-medium">Müsait</div>
+                </div>
+              );
+            }
+
+            return (
+              <button
+                key={table.id}
+                type="button"
+                onClick={() => onSelectTable(isSelected ? null : table.id)}
+                aria-pressed={isSelected}
+                className={`min-h-[54px] rounded-[8px] border px-2.5 py-2 text-left transition-colors duration-150 ${
+                  isSelected
+                    ? 'border-[var(--kds-focus)] bg-[var(--kds-surface-hover)] ring-1 ring-[var(--kds-focus)]'
+                    : 'border-[var(--kds-amber-border)] bg-[var(--kds-amber-bg)]/70 hover:border-[var(--kds-amber-text)]'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-1.5">
+                  <span className="truncate text-[13px] font-bold leading-tight text-[var(--kds-text)]">
+                    {table.name}
+                  </span>
+                  <span
+                    className="h-2 w-2 shrink-0 rounded-full bg-[var(--kds-amber-text)]"
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className="mt-1 flex items-center justify-between gap-1 text-[11px] tabular-nums">
+                  <span className="font-semibold text-[var(--kds-amber-text)]">
+                    {formatKurus(table.activeSession!.totalKurus)}
+                  </span>
+                  <span className="text-[var(--kds-text-muted)]">
+                    {formatElapsedTR(table.activeSession!.openedAt, nowMs)}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <Modal
-        open={confirmTable !== null}
-        onClose={() => setConfirmTable(null)}
-        title={confirmTable ? `${confirmTable.name} Müsait Yapılsın mı?` : ''}
-        description="Bu işlem mevcut masa oturumunu ve 4 haneli masa kodunu geçersiz kılar."
-      >
-        {confirmTable ? (
-          <div className="space-y-4">
-            <p className="rounded-xl bg-[var(--bg-sand)] p-3 text-sm text-[var(--text-ink)]">
-              Masadaki müşteriler kalktıysa veya hesap kapatıldıysa masayı tekrar
-              müşteri seçimine açabilirsiniz.
-              {confirmTable.activeSession ? (
-                <span className="mt-1 block font-semibold tabular-nums">
-                  Toplam Adisyon: {formatKurus(confirmTable.activeSession.totalKurus)}
-                </span>
-              ) : null}
-            </p>
-            <div className="flex gap-2.5">
-              <button
-                type="button"
-                onClick={() => setConfirmTable(null)}
-                className="flex-1 rounded-xl border border-[var(--border-subtle)] px-4 py-2.5 text-sm font-semibold text-[var(--text-ink)] hover:bg-[var(--bg-sand)]"
-              >
-                Vazgeç
-              </button>
-              <button
-                type="button"
-                disabled={releasingTableId === confirmTable.id}
-                onClick={async () => {
-                  const targetId = confirmTable.id;
-                  await onReleaseTable(targetId);
-                  setConfirmTable(null);
-                }}
-                className="flex-1 rounded-xl bg-[var(--accent-terracotta)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#ad4c2d] disabled:opacity-60"
-              >
-                {releasingTableId === confirmTable.id
-                  ? 'Kapatılıyor...'
-                  : 'Evet, Müsait Yap'}
-              </button>
+      {selectedTable && selectedTable.activeSession ? (
+        <div
+          aria-label={`${selectedTable.name} açık hesap`}
+          className="shrink-0 border-t border-[var(--kds-border-strong)] bg-[var(--kds-surface)] p-3.5"
+        >
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <h3 className="truncate text-base font-bold leading-tight text-[var(--kds-text)]">
+                {selectedTable.name}
+              </h3>
+              <p className="mt-0.5 text-xs font-medium text-[var(--kds-text-muted)] tabular-nums">
+                Kod: {selectedTable.activeSession.joinCode} ·{' '}
+                {formatElapsedTR(selectedTable.activeSession.openedAt, nowMs)} ·{' '}
+                {selectedTable.activeSession.orderCount} sipariş
+              </p>
             </div>
+            <button
+              type="button"
+              onClick={() => onSelectTable(null)}
+              aria-label="Açık hesabı kapat"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border border-[var(--kds-border)] bg-[var(--kds-surface-muted)] text-[var(--kds-text-muted)] transition-colors hover:text-[var(--kds-text)]"
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
           </div>
-        ) : null}
-      </Modal>
+
+          <div className="mt-2.5 max-h-48 overflow-y-auto border-y border-[var(--kds-border)] py-2">
+            {selectedSessionOrders.length === 0 ? (
+              <p className="text-xs text-[var(--kds-text-muted)]">Henüz sipariş yok.</p>
+            ) : (
+              <ul className="divide-y divide-[var(--kds-border)]/60">
+                {selectedSessionOrders.flatMap((ord) =>
+                  ord.items.map((item) => (
+                    <li
+                      key={item.id}
+                      className="flex items-baseline justify-between gap-2 py-1 text-xs first:pt-0 last:pb-0"
+                    >
+                      <span className="min-w-0 truncate text-[var(--kds-text)]">
+                        <strong className="mr-1.5 font-bold tabular-nums">
+                          {item.quantity}×
+                        </strong>
+                        {item.name}
+                      </span>
+                      <span className="shrink-0 text-[var(--kds-text-muted)] tabular-nums">
+                        {formatKurus(item.unitPriceKurus * item.quantity)}
+                      </span>
+                    </li>
+                  )),
+                )}
+              </ul>
+            )}
+          </div>
+
+          <div className="mt-2.5 flex items-baseline justify-between gap-2">
+            <span className="text-xs font-semibold uppercase tracking-[0.04em] text-[var(--kds-text-muted)]">
+              Açık Hesap
+            </span>
+            <span className="text-base font-bold text-[var(--kds-text)] tabular-nums">
+              {formatKurus(selectedTable.activeSession.totalKurus)}
+            </span>
+          </div>
+
+          {allowRelease ? (
+            <button
+              type="button"
+              disabled={releasingTableId === selectedTable.id}
+              onClick={() => void onReleaseTable(selectedTable.id)}
+              className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[8px] bg-[var(--kds-action-release)] px-3 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[var(--kds-action-release-hover)] disabled:opacity-50"
+            >
+              <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                {releasingTableId === selectedTable.id
+                  ? 'Boşaltılıyor...'
+                  : 'Masayı Boşalt / Müsait Yap'}
+              </span>
+            </button>
+          ) : null}
+        </div>
+      ) : occupiedCount > 0 ? (
+        <div className="shrink-0 border-t border-[var(--kds-border)] bg-[var(--kds-surface-muted)] px-3.5 py-2.5 text-xs text-[var(--kds-text-muted)]">
+          Açık hesap için dolu bir masaya tıklayın.
+        </div>
+      ) : null}
     </div>
   );
 }

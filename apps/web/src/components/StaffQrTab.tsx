@@ -17,44 +17,43 @@ export function StaffQrTab() {
   };
 
   return (
-    <div className="mx-auto max-w-md rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-center">
-      <h2 className="text-lg font-bold text-[var(--text-ink)]">
-        AyaYogi Beach Giriş QR Kodu
+    <div className="mx-auto max-w-md rounded-[10px] border border-[var(--kds-border)] bg-[var(--kds-surface)] p-5 text-center">
+      <h2 className="text-base font-bold text-[var(--kds-text)]">
+        Mekan Giriş QR Kodu
       </h2>
-      <p className="mt-1 text-sm text-[var(--text-muted)]">
-        Müşteriler mekana girerken bu QR kodu okutarak müsait masaları görüp
-        seçebilir ve sipariş verebilir.
-      </p>
 
-      <div className="my-6 inline-flex rounded-2xl border border-[var(--border-subtle)] bg-white p-5">
+      <div className="my-5 inline-flex rounded-[10px] border border-[var(--kds-border-strong)] bg-white p-4">
         <QRCodeSVG
           value={entryUrl}
           size={220}
           level="M"
           bgColor="#ffffff"
-          fgColor="#16242b"
+          fgColor="#0d1115"
         />
       </div>
 
-      <p className="mb-4 break-all rounded-xl bg-[var(--bg-sand)] px-3 py-2 font-mono text-xs text-[var(--text-ink)]">
+      <p className="mb-4 break-all rounded-[8px] border border-[var(--kds-border)] bg-[var(--kds-surface-muted)] px-3 py-2 font-mono text-xs text-[var(--kds-text-muted)]">
         {entryUrl}
       </p>
 
-      <div className="no-print flex gap-2.5">
+      <div className="no-print flex gap-2">
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text-ink)] hover:bg-[var(--bg-sand)]"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-[8px] border border-[var(--kds-border-strong)] bg-[var(--kds-surface-muted)] px-3 text-sm font-semibold text-[var(--kds-text)] transition-colors hover:bg-[var(--kds-surface-hover)]"
         >
           {copied ? (
             <>
-              <Check className="h-4 w-4 text-[#12613a]" />
-              Kopyalandı
+              <Check
+                className="h-4 w-4 text-[var(--kds-live-text)]"
+                aria-hidden="true"
+              />
+              <span>Kopyalandı</span>
             </>
           ) : (
             <>
-              <Copy className="h-4 w-4" />
-              Linki Kopyala
+              <Copy className="h-4 w-4" aria-hidden="true" />
+              <span>Linki Kopyala</span>
             </>
           )}
         </button>
@@ -62,10 +61,10 @@ export function StaffQrTab() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[var(--accent-aegean)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-aegean-dark)]"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-[8px] bg-[var(--kds-action-prep)] px-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--kds-action-prep-hover)]"
         >
-          <Printer className="h-4 w-4" />
-          Yazdır
+          <Printer className="h-4 w-4" aria-hidden="true" />
+          <span>Yazdır</span>
         </button>
       </div>
     </div>
