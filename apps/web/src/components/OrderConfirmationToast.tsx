@@ -1,6 +1,8 @@
 import gsap from 'gsap';
-import { CheckCircle2, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import checkmarkAnimation from '../animations/checkmark.lottie';
+import { LottieIcon } from './LottieIcon';
 
 interface OrderConfirmationToastProps {
   message: string | null;
@@ -91,23 +93,33 @@ export function OrderConfirmationToast({
         ref={toastRef}
         role="status"
         aria-live="polite"
-        className="pointer-events-auto mx-auto flex w-full max-w-[calc(28rem-2rem)] items-center justify-between gap-2.5 rounded-[14px] border border-[var(--color-olive-bay-border)] bg-[var(--color-olive-bay-bg)] px-4 py-3 text-[var(--color-olive-bay-fg)] shadow-[var(--shadow-sheet)]"
+        className="pointer-events-auto relative mx-auto flex w-full max-w-[336px] flex-col items-center rounded-[20px] border border-[var(--color-olive-bay-border)] bg-[var(--color-limewash-white)] px-5 pt-4 pb-4 text-center shadow-[var(--shadow-sheet)]"
       >
-        <div className="flex min-w-0 items-center gap-2.5">
-          <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
-          <span className="text-sm font-semibold leading-snug">
-            {renderedMessage}
-          </span>
-        </div>
-
         <button
           type="button"
           onClick={runExit}
           aria-label="Sipariş bildirimini kapat"
-          className="-mr-1.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] opacity-80 transition-opacity hover:opacity-100"
+          className="absolute top-2.5 right-2.5 inline-flex h-9 w-9 items-center justify-center rounded-[10px] text-[var(--color-coastal-slate)] transition-colors hover:bg-[var(--color-stone-linen)] hover:text-[var(--color-maritime-ink)]"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
+
+        <div className="flex h-[104px] w-[104px] items-center justify-center rounded-full bg-[var(--color-olive-bay-bg)]/80">
+          <LottieIcon
+            key={triggerKey}
+            src={checkmarkAnimation}
+            size={96}
+            loop={false}
+            reducedMotionFrame="end"
+          />
+        </div>
+
+        <p className="font-display mt-2.5 text-[18px] font-semibold leading-snug text-[var(--color-maritime-ink)]">
+          Siparişiniz Alındı
+        </p>
+        <p className="mt-1 text-[13px] font-medium leading-snug text-[var(--color-coastal-slate)]">
+          {renderedMessage}
+        </p>
       </div>
     </div>
   );

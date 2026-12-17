@@ -2,6 +2,8 @@ import gsap from 'gsap';
 import { Minus, Plus, Trash2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { formatKurus, type MenuItemDto } from '@ayayogi/shared';
+import emptyPlateAnimation from '../animations/emptyPlate.lottie';
+import { LottieIcon } from './LottieIcon';
 
 export interface CartEntry {
   item: MenuItemDto;
@@ -179,9 +181,14 @@ export function CartDrawer({
 
         <div className="mt-4 space-y-4">
           {entries.length === 0 ? (
-            <p className="py-6 text-center text-sm text-[var(--color-coastal-slate)]">
-              Sepetinizde henüz ürün yok.
-            </p>
+            <div className="flex flex-col items-center py-6 text-center">
+              <div className="flex h-[108px] w-[108px] items-center justify-center rounded-full border border-[var(--color-sandstone-border)] bg-[var(--color-sunlit-sand)]">
+                <LottieIcon src={emptyPlateAnimation} size={100} loop speed={0.9} />
+              </div>
+              <p className="mt-3 text-sm font-medium text-[var(--color-coastal-slate)]">
+                Sepetinizde henüz ürün yok.
+              </p>
+            </div>
           ) : (
             <>
               <ul className="max-h-[34vh] divide-y divide-[var(--color-sandstone-border)] overflow-y-auto pr-1">
